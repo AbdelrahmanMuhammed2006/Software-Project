@@ -16,7 +16,7 @@ A full-stack, real-time web application that connects stranded motorists with ve
 | **Course** | Software Engineering I (Phase 1 & Phase 2 Submission) |
 | **Supervision** | Dr. Heba Hamdy & TA/Mariam Nasr EL Deen |
 | **Documentation & Diagrams** | IEEE SRS ([Phase 1 v2.0](docs/ORVBA_Phase1_SRS.docx) & [Phase 2 v3.0](docs/ORVBA_Phase2_SRS.docx)) + 18 Draw.io Diagrams in `diagrams/` + [A1 Poster](docs/ORVBA_Project_Poster.pdf) |
-| **Project Tracking & Repo** | Atlassian Jira Cloud (`ORVBA` — 3 Sprints, `ORVBA-1..ORVBA-43`) · [GitHub Repo](https://github.com/AbdelrahmanMuhammed2006/Software-Project) |
+| **Project Tracking & Repo** | Atlassian Jira Cloud (`ORVBA` — 3 Sprints, `ORVBA-1..ORVBA-43` **43/43 Done**) · [GitHub Repo](https://github.com/AbdelrahmanMuhammed2006/Software-Project) |
 
 | Student Name | Student ID | Primary SE & Engineering Responsibilities |
 | :--- | :--- | :--- |
@@ -61,13 +61,25 @@ A full-stack, real-time web application that connects stranded motorists with ve
 
 ---
 
-## Local Setup, Build & Verification
+## Testing Methodology, Setup & Verification (`45 / 45` Passed)
 
 ```bash
 npm install
 npm run build
+npm run migrate
 npm test
 npm start
 ```
 
-> Configure `.env` using `.env.example` (`MONGO_URI`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`). When `127.0.0.1:27017` is not running locally, `tests/run-tests.js` runs all unit/config/openapi/security/sample/pattern suites and clearly skips the 20 MongoDB integration scenarios until a database connection is supplied.
+### How Testing Is Conducted
+- **Automated Runner (`npm test` -> `tests/run-tests.js`):** Probes MongoDB at `127.0.0.1:27017` and runs all `6` Node native test suites (`40` automated assertions; if MongoDB is absent locally, `ORVBA_SKIP_DB_INTEGRATION_TESTS=1` safely skips only the `20` live DB tests):
+  1. `tests/app.test.js` (`20` Live Integration Tests): Full Express + Socket.IO workflows against MongoDB (RBAC, NoSQL sanitization, rotating `RefreshToken`, Pending mechanic lock, Multer uploads, concurrent atomic claim `200`/`409` race, participant-locked chat, duplicate-pay `409` guard, ratings, OTP reset, job queue, Admin telemetry).
+  2. `tests/config.test.js` (`7` Unit Tests): Startup credentials, HTTPS CORS allowlists, Codespaces loopback guard, and production non-public MongoDB checks.
+  3. `tests/openapi.test.js` (`2` Contract Tests): Verifies 1:1 OpenAPI 3.0.3 parity across all `60` versioned `/api/v1` Express routes and path params.
+  4. `tests/patterns.test.js` (`5` GoF Pattern & BVA Security Tests): Tests `DatabaseManager` Singleton guard, `RealtimeEventHub` Observer subscribe/unsubscribe, `DispatchMatcher` Strategy switching, `OtpDeliveryService` Delegation, `>=8`-char passwords, and 5th-attempt HTTP `429` OTP lockout.
+  5. `tests/sampleDb.test.js` (`4` Schema Tests): Validates `database/orvba_web_database.json` across all `11` collections with Mongoose `validateSync()` & FK integrity.
+  6. `tests/security.test.js` (`2` Security Tests): Production SMTP-absent `503` guard and SHA-256 OTP hash verification.
+- **CI/CD Gate (`.github/workflows/ci-cd.yml`):** GitHub Actions runs `npm ci`, `npm run build`, `npm run migrate`, and `npm test` against `mongo:7` on every push to `main`.
+- **Manual End-to-End Video Verification (`TC-41..TC-45` — Recorded & Passed):** Walkthrough across `/workspace` (3 isolated role sessions, Broadcast SOS + attachment, atomic Mechanic claim, live Socket.IO chat, invoice payment, rating, Chart.js refresh), BVA `<8` vs `>=8` char UI validation, 5-attempt OTP `429` lockout, and responsive `375x812` mobile viewport checks.
+
+> Configure `.env` using `.env.example` (`MONGO_URI`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `CORS_ORIGINS`) before running `npm run migrate`, `npm start`, or full DB integration tests.
