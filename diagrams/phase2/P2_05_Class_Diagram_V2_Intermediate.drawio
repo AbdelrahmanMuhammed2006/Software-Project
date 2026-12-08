@@ -1,0 +1,315 @@
+<mxfile host="app.diagrams.net" agent="ORVBA-SE-Generator" version="24.7.0">
+  <diagram id="diagram_1" name="ORVBA (Phase 2) — Intermediate Class Dia">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1760" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diag_title" value="ORVBA (Phase 2) — Intermediate Class Diagram (Version 2: Refined from Interaction Diagrams)" vertex="1" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#0F172A;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="14" width="1700" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_subtitle" value="Lecture 0 (Week 12): Intermediate Class Diagram adding Controller, Middleware &amp;amp; Service operations/parameters discovered in Sequence &amp;amp; Communication diagrams." vertex="1" parent="1" style="text;html=1;fontSize=12;fontStyle=2;align=left;verticalAlign=middle;fontColor=#475569;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="46" width="1700" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_auth" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.8;">
+          <mxGeometry x="60" y="95" width="340" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_auth_h" value="&lt;b&gt;AuthMiddleware&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="60" y="95" width="340" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_auth_a" value="- accessTokenTTL : String = &amp;#x27;1h&amp;#x27;&lt;br&gt;- refreshTokenDays : Number = 7" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="60" y="127" width="340" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_auth_m" value="+ issueAuthTokens(subjectId, role, name) : TokenPair&lt;br&gt;+ rotateRefreshToken(rawRefresh, role) : TokenPair&lt;br&gt;+ revokeRefreshToken(rawRefresh) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ requireUser(req, res, next) : void&lt;br&gt;+ requireMechanic(req, res, next) : void&lt;br&gt;+ requireAdmin(req, res, next) : void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#334155;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="60" y="173" width="340" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_uctrl" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.8;">
+          <mxGeometry x="460" y="95" width="370" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_uctrl_h" value="&lt;b&gt;UserController&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="460" y="95" width="370" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_uctrl_a" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="460" y="127" width="370" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_uctrl_m" value="+ register(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ login(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ getAvailableMechanics(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ createBroadcastRequest(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ createDirectRequest(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ cancelRequest(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ rateRequest(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ submitFeedback(req, res) : Promise&amp;lt;void&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="460" y="151" width="370" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mctrl" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.8;">
+          <mxGeometry x="890" y="95" width="370" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mctrl_h" value="&lt;b&gt;MechanicController&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="890" y="95" width="370" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mctrl_a" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="890" y="127" width="370" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mctrl_m" value="+ register(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ login(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ toggleAvailability(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ getBroadcastFeed(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ acceptBroadcastRequest(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ dismissBroadcastRequest(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ updateRequestStatus(req, res) : Promise&amp;lt;void&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="890" y="151" width="370" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_actrl" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2410C;strokeWidth=1.8;">
+          <mxGeometry x="1320" y="95" width="350" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_actrl_h" value="&lt;b&gt;AdminController&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="1320" y="95" width="350" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_actrl_a" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2410C;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1320" y="127" width="350" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_actrl_m" value="+ login(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ getOverview(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ updateMechanicStatus(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ createCategory(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ deleteFeedback(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ runBackgroundJob(req, res) : Promise&amp;lt;void&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2410C;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1320" y="151" width="350" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_cpctrl" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.8;">
+          <mxGeometry x="60" y="390" width="340" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_cpctrl_h" value="&lt;b&gt;ChatPaymentController&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="60" y="390" width="340" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_cpctrl_a" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="60" y="422" width="340" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_cpctrl_m" value="+ verifyRequestParticipant(reqId, auth) : Request&lt;br&gt;+ getMessages(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ sendMessage(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ uploadAttachment(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ createOrUpdateInvoice(req, res) : Promise&amp;lt;void&amp;gt;&lt;br&gt;+ payInvoice(req, res) : Promise&amp;lt;void&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="60" y="446" width="340" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_geo" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.8;">
+          <mxGeometry x="480" y="410" width="330" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_geo_h" value="&lt;b&gt;GeoService&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6D28D9;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="480" y="410" width="330" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_geo_a" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="480" y="442" width="330" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_geo_m" value="+ haversineKm(lat1, lng1, lat2, lng2) : Number&lt;br&gt;+ locationsOverlap(locA, locB) : boolean&lt;br&gt;+ matchNearbyMechanics(mechs, loc, coords, r) : MatchResult" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="480" y="466" width="330" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_rt" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#065F46;strokeWidth=1.8;">
+          <mxGeometry x="890" y="410" width="370" height="196" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_rt_h" value="&lt;b&gt;RealtimeService&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#065F46;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="890" y="410" width="370" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_rt_a" value="- io : SocketIO.Server&lt;br&gt;- clients : Set&amp;lt;SSEClient&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#065F46;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="890" y="442" width="370" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_rt_m" value="+ initSocketServer(httpServer, cors) : Server&lt;br&gt;+ emitToUser(userId, event, data) : void&lt;br&gt;+ emitToMechanic(mechId, event, data) : void&lt;br&gt;+ emitToMechanics(ids, event, data) : void&lt;br&gt;+ emitToRequestRoom(reqId, event, data) : void&lt;br&gt;+ emitToAdmins(event, data) : void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#065F46;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="890" y="488" width="370" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_jq" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.8;">
+          <mxGeometry x="1320" y="410" width="350" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_jq_h" value="&lt;b&gt;JobQueueService&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="1320" y="410" width="350" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_jq_a" value="- workerTimer : Timer" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1320" y="442" width="350" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_jq_m" value="+ expireStaleBroadcasts() : Promise&amp;lt;JobLog&amp;gt;&lt;br&gt;+ generateAnalyticsSnapshot() : Promise&amp;lt;JobLog&amp;gt;&lt;br&gt;+ enqueueJob(jobType, payload) : Promise&amp;lt;JobLog&amp;gt;&lt;br&gt;+ startWorker(intervalMs) : void" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1320" y="470" width="350" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_user" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.8;">
+          <mxGeometry x="50" y="720" width="265" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_user_h" value="&lt;b&gt;User&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="50" y="720" width="265" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_user_a" value="- _id, name, email, phone, password&lt;br&gt;- vehicleInfo, resetToken, tokenExpiry" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="50" y="752" width="265" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_user_m" value="+ findOne(query) : Promise&amp;lt;User&amp;gt;&lt;br&gt;+ create(dto) : Promise&amp;lt;User&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="50" y="798" width="265" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mech" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.8;">
+          <mxGeometry x="375" y="720" width="285" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mech_h" value="&lt;b&gt;Mechanic&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="375" y="720" width="285" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mech_a" value="- _id, name, email, phone, location&lt;br&gt;- coordinates, categories[], status&lt;br&gt;- isAvailable, averageRating, completedJobs" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="375" y="752" width="285" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_mech_m" value="+ find(filter) : Promise&amp;lt;List&amp;lt;Mechanic&amp;gt;&amp;gt;&lt;br&gt;+ findByIdAndUpdate(id, upd) : Promise" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#047857;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="375" y="816" width="285" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_req" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.8;">
+          <mxGeometry x="725" y="720" width="330" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_req_h" value="&lt;b&gt;Request&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6D28D9;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="725" y="720" width="330" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_req_a" value="- _id, requestType, userId, mechanicId&lt;br&gt;- categoryId, targetMechanicIds[], declinedBy[]&lt;br&gt;- urgency, location, radiusKm, status, rating" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="725" y="752" width="330" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_req_m" value="+ create(dto) : Promise&amp;lt;Request&amp;gt;&lt;br&gt;+ findOneAndUpdate(filter, upd) : Promise&amp;lt;Request&amp;gt;&lt;br&gt;+ aggregate(pipeline) : Promise&amp;lt;List&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="725" y="816" width="330" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_msg" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.8;">
+          <mxGeometry x="1125" y="720" width="265" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_msg_h" value="&lt;b&gt;Message&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="1125" y="720" width="265" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_msg_a" value="- _id, requestId, senderId&lt;br&gt;- senderRole, senderName, body" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1125" y="752" width="265" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_msg_m" value="+ create(dto) : Promise&amp;lt;Message&amp;gt;&lt;br&gt;+ find(filter) : Promise&amp;lt;List&amp;lt;Message&amp;gt;&amp;gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1125" y="798" width="265" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_pay" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.8;">
+          <mxGeometry x="1450" y="720" width="265" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_pay_h" value="&lt;b&gt;Payment&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="1450" y="720" width="265" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_pay_a" value="- _id, requestId, userId, mechanicId&lt;br&gt;- amount, currency, method, status, txnRef" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1450" y="752" width="265" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_pay_m" value="+ findOneAndUpdate(filter, upd) : Promise" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B45309;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1450" y="798" width="265" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_sup" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.8;">
+          <mxGeometry x="710" y="1020" width="620" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_sup_h" value="&lt;b&gt;Supporting Models: Admin | ServiceCategory | Attachment | Feedback | RefreshToken | JobLog&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.4;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="710" y="1020" width="620" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_sup_a" value="- Collections governed by Admin, AuthMiddleware &amp;amp; JobQueue" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="710" y="1052" width="620" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="v2_sup_m" value="+ CRUD &amp;amp; Index-Backed Queries via Mongoose ODM" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#475569;strokeWidth=1.2;align=left;verticalAlign=top;spacingLeft=8;spacingTop=5;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="710" y="1080" width="620" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="uses" edge="1" parent="1" source="v2_uctrl" target="v2_auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="delegates" edge="1" parent="1" source="v2_uctrl" target="v2_geo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="notifies" edge="1" parent="1" source="v2_uctrl" target="v2_rt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="774" y="385" />
+              <mxPoint x="964" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d4" value="notifies" edge="1" parent="1" source="v2_mctrl" target="v2_rt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" value="enqueues" edge="1" parent="1" source="v2_actrl" target="v2_jq" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" value="emits chat/pay" edge="1" parent="1" source="v2_cpctrl" target="v2_rt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369A1;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="450" />
+              <mxPoint x="440" y="675" />
+              <mxPoint x="860" y="675" />
+              <mxPoint x="860" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d7" value="" edge="1" parent="1" source="v2_uctrl" target="v2_req" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="534" y="345" />
+              <mxPoint x="430" y="345" />
+              <mxPoint x="430" y="655" />
+              <mxPoint x="791" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d8" value="" edge="1" parent="1" source="v2_mctrl" target="v2_req" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="360" />
+              <mxPoint x="850" y="360" />
+              <mxPoint x="850" y="655" />
+              <mxPoint x="890" y="655" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d9" value="" edge="1" parent="1" source="v2_cpctrl" target="v2_msg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369A1;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="690" />
+              <mxPoint x="1257" y="690" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d10" value="" edge="1" parent="1" source="v2_cpctrl" target="v2_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="332" y="635" />
+              <mxPoint x="1582" y="635" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_u_r" value="" edge="1" parent="1" source="v2_user" target="v2_req" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.78;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="182" y="955" />
+              <mxPoint x="692" y="955" />
+              <mxPoint x="692" y="875" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_u_r_sl" value="1" vertex="1" connectable="0" parent="a_u_r" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_u_r_dl" value="0..*" vertex="1" connectable="0" parent="a_u_r" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_m_r" value="" edge="1" parent="1" source="v2_mech" target="v2_req" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_r_sl" value="0..1" vertex="1" connectable="0" parent="a_m_r" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_m_r_dl" value="0..*" vertex="1" connectable="0" parent="a_m_r" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_r_m" value="" edge="1" parent="1" source="v2_req" target="v2_msg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=12;endArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r_m_sl" value="1" vertex="1" connectable="0" parent="a_r_m" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_r_m_dl" value="0..*" vertex="1" connectable="0" parent="a_r_m" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_r_p" value="" edge="1" parent="1" source="v2_req" target="v2_pay" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;startArrow=diamondThin;startFill=1;startSize=12;endArrow=none;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1085" y="870" />
+              <mxPoint x="1085" y="950" />
+              <mxPoint x="1415" y="950" />
+              <mxPoint x="1415" y="855" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_r_p_sl" value="1" vertex="1" connectable="0" parent="a_r_p" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_r_p_dl" value="0..1" vertex="1" connectable="0" parent="a_r_p" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;fontStyle=1;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry x="0.78" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

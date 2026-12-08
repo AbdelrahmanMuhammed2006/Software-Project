@@ -1,0 +1,111 @@
+<mxfile host="app.diagrams.net" agent="ORVBA-SE-Generator" version="24.7.0">
+  <diagram id="diagram_1" name="ORVBA (Phase 2) — UML Package Diagram">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diag_title" value="ORVBA (Phase 2) — UML Package Diagram" vertex="1" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#0F172A;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="14" width="1440" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_subtitle" value="Lecture 0 (Week 12) &amp;amp; Lecture 7: Modular architecture grouped into UML packages with dashed open &amp;lt;&amp;lt;import&amp;gt;&amp;gt; / &amp;lt;&amp;lt;use&amp;gt;&amp;gt; dependency arrows." vertex="1" parent="1" style="text;html=1;fontSize=12;fontStyle=2;align=left;verticalAlign=middle;fontColor=#475569;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="46" width="1440" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ui_tab" value="&lt;b&gt;client::pages &amp;amp; components (View)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="60" y="110" width="267" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ui" value="- HomePage, UserPortalPage&lt;br&gt;- MechanicPortalPage, AdminPortalPage&lt;br&gt;- WorkspacePage (Split Multi-Role)&lt;br&gt;- AuthPanel, ChatModal, AdminCharts&lt;br&gt;- ProtectedPortalGuard, StatusBadge" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="60" y="136" width="420" height="234" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ctx_tab" value="&lt;b&gt;client::context (Session &amp;amp; Socket)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BAE6FD;strokeColor=#0369A1;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="60" y="440" width="274" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ctx" value="- RoleSessionContext&lt;br&gt;- useRoleSession(role)&lt;br&gt;- createRoleSocket(token, handlers)" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="60" y="466" width="420" height="149" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_routes_tab" value="&lt;b&gt;src::routes &amp;amp; middleware (Routing)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#A7F3D0;strokeColor=#047857;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="560" y="110" width="274" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_routes" value="- publicRoutes, userRoutes, mechanicRoutes&lt;br&gt;- adminRoutes, eventRoutes&lt;br&gt;- auth.js (JWT + RefreshToken + RBAC)&lt;br&gt;- security.js (Helmet, CORS, RateLimit, Sanitize)&lt;br&gt;- upload.js (Multer), errorHandler.js" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="560" y="136" width="410" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ctrl_tab" value="&lt;b&gt;src::controllers (Application Logic)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#BBF7D0;strokeColor=#15803D;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="560" y="385" width="288" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_ctrl" value="- UserController&lt;br&gt;- MechanicController&lt;br&gt;- AdminController&lt;br&gt;- ChatPaymentController" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="560" y="411" width="410" height="159" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_srv_tab" value="&lt;b&gt;src::services &amp;amp; patterns&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="1050" y="110" width="204" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_srv" value="- DatabaseManager [Singleton]&lt;br&gt;- RealtimeEventHub [Singleton + Observer]&lt;br&gt;- DispatchMatcher [Strategy / Delegation]&lt;br&gt;- OtpDeliveryService [Delegation]&lt;br&gt;- geo.js (Haversine &amp;amp; Token Overlap)&lt;br&gt;- jobQueue.js (Background Worker)" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6D28D9;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="1050" y="136" width="390" height="214" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_models_tab" value="&lt;b&gt;src::models (Mongoose ODM)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FDE68A;strokeColor=#B45309;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="1050" y="420" width="218" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_models" value="- Admin, User, Mechanic, ServiceCategory&lt;br&gt;- Request, Message, Attachment&lt;br&gt;- Payment, Feedback&lt;br&gt;- RefreshToken, JobLog" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="1050" y="446" width="390" height="254" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_cfg_tab" value="&lt;b&gt;src::config &amp;amp; db (Persistence Infra)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#CBD5E1;strokeColor=#334155;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="560" y="640" width="288" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_cfg" value="- db.js (connectDB &amp;amp; Core Seeds)&lt;br&gt;- runtime.js (Env &amp;amp; DNS Validation)&lt;br&gt;- migrate.js, seed.js, exportDb.js" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="560" y="666" width="410" height="149" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_tests_tab" value="&lt;b&gt;tests &amp;amp; docs (Verification &amp;amp; OpenAPI)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FECACA;strokeColor=#B91C1C;strokeWidth=1.8;align=center;verticalAlign=middle;fontSize=12;fontColor=#0F172A;">
+          <mxGeometry x="60" y="690" width="295" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg_tests" value="- app.test.js (20 DB Integration Scenarios)&lt;br&gt;- config, openapi, security, sampleDb (15 Tests)&lt;br&gt;- openapi.json (Swagger UI /api/v1/docs)" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.8;align=left;verticalAlign=top;spacingLeft=12;spacingTop=12;fontSize=11.5;fontColor=#1E293B;">
+          <mxGeometry x="60" y="716" width="420" height="159" as="geometry" />
+        </mxCell>
+        <mxCell id="pk1" value="&amp;lt;&amp;lt;import&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_ui" target="pkg_ctx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369A1;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pk2" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt; HTTPS/WSS" edge="1" parent="1" source="pkg_ctx" target="pkg_routes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="512" y="510" />
+              <mxPoint x="512" y="257" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pk3" value="&amp;lt;&amp;lt;import&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_routes" target="pkg_ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pk4" value="&amp;lt;&amp;lt;use&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_ctrl" target="pkg_srv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="450" />
+              <mxPoint x="1005" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pk5" value="&amp;lt;&amp;lt;import&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_ctrl" target="pkg_models" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pk6" value="&amp;lt;&amp;lt;import&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_srv" target="pkg_models" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pk7" value="&amp;lt;&amp;lt;import&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_cfg" target="pkg_models" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="727" />
+              <mxPoint x="1010" y="644" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pk8" value="&amp;lt;&amp;lt;test&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_tests" target="pkg_routes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="528" y="754" />
+              <mxPoint x="528" y="288" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pk9" value="&amp;lt;&amp;lt;test&amp;gt;&amp;gt;" edge="1" parent="1" source="pkg_tests" target="pkg_cfg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" agent="ORVBA-SE-Generator" version="24.7.0">
+  <diagram id="diagram_1" name="ORVBA (Phase 2) — State Machine Diagram:">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diag_title" value="ORVBA (Phase 2) — State Machine Diagram: Breakdown Request Lifecycle" vertex="1" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#0F172A;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="14" width="1420" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_subtitle" value="Lecture 7 &amp;amp; 11 Rules: Initial node, rounded states with entry/do behaviors, guarded transition triggers matching Request.js &amp;amp; mechanicController.js, final states." vertex="1" parent="1" style="text;html=1;fontSize=12;fontStyle=2;align=left;verticalAlign=middle;fontColor=#475569;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="46" width="1420" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="s_init" value="" vertex="1" parent="1" style="ellipse;html=1;shape=startState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="85" y="225" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="st_pend" value="&lt;b&gt;Pending&lt;/b&gt;&lt;hr size='1'/&gt;entry / set expiresAt = +2h&lt;br&gt;do / await claim or cancel" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;verticalAlign=top;spacingTop=6;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="180" y="175" width="235" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="st_canc" value="&lt;b&gt;Cancelled&lt;/b&gt;&lt;hr size='1'/&gt;entry / emit broadcast:removed&lt;br&gt;[terminal]" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.8;verticalAlign=top;spacingTop=6;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="180" y="500" width="245" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="st_decl" value="&lt;b&gt;Declined&lt;/b&gt;&lt;hr size='1'/&gt;entry / notify Owner&lt;br&gt;[direct request rejected]" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.8;verticalAlign=top;spacingTop=6;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="620" y="500" width="235" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="st_acc" value="&lt;b&gt;Accepted&lt;/b&gt;&lt;hr size='1'/&gt;entry / set acceptedAt = now&lt;br&gt;do / mechanic en route" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=1.8;verticalAlign=top;spacingTop=6;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="620" y="175" width="245" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="st_prog" value="&lt;b&gt;In Progress&lt;/b&gt;&lt;hr size='1'/&gt;do / active on-site repair,&lt;br&gt;chat &amp;amp; invoicing open" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.8;verticalAlign=top;spacingTop=6;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="1040" y="175" width="245" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="st_comp" value="&lt;b&gt;Completed&lt;/b&gt;&lt;hr size='1'/&gt;entry / set completedAt = now&lt;br&gt;entry / mechanic.completedJobs++&lt;br&gt;do / rating (1-5 stars) open" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#D1FAE5;strokeColor=#047857;strokeWidth=1.8;verticalAlign=top;spacingTop=6;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="1040" y="500" width="245" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e_canc" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="288" y="690" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_decl" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="722" y="690" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_comp" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="1148" y="690" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="tr0" value="createRequest()" edge="1" parent="1" source="s_init" target="st_pend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0F172A;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr1" value="acceptBroadcast() [mechanicId==null]&lt;br&gt;OR updateStatus(&amp;#x27;Accepted&amp;#x27;)" edge="1" parent="1" source="st_pend" target="st_acc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr2" value="cancelRequest() [by User]&lt;br&gt;OR expireStaleBroadcasts() [now &amp;gt;= expiresAt]" edge="1" parent="1" source="st_pend" target="st_canc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr3" value="updateStatus(&amp;#x27;Declined&amp;#x27;)&lt;br&gt;[direct request only]" edge="1" parent="1" source="st_pend" target="st_decl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="395" />
+              <mxPoint x="737" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tr4" value="updateStatus(&amp;#x27;In Progress&amp;#x27;)" edge="1" parent="1" source="st_acc" target="st_prog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tr5" value="updateStatus(&amp;#x27;Completed&amp;#x27;)&lt;br&gt;[fast completion]" edge="1" parent="1" source="st_acc" target="st_comp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="804" y="395" />
+              <mxPoint x="1089" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tr6" value="updateStatus(&amp;#x27;Completed&amp;#x27;)" edge="1" parent="1" source="st_prog" target="st_comp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tf1" value="" edge="1" parent="1" source="st_canc" target="e_canc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tf2" value="" edge="1" parent="1" source="st_decl" target="e_decl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tf3" value="" edge="1" parent="1" source="st_comp" target="e_comp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

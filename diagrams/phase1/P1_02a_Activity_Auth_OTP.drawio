@@ -1,0 +1,237 @@
+<mxfile host="app.diagrams.net" agent="ORVBA-SE-Generator" version="24.7.0">
+  <diagram id="diagram_1" name="ORVBA (Phase 1) — Swimlane Activity Diag">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diag_title" value="ORVBA (Phase 1) — Swimlane Activity Diagram: Auth, Registration &amp;amp; OTP Recovery" vertex="1" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#0F172A;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="14" width="1380" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_subtitle" value="Lecture 4 Rules: Swimlanes by role, 1-in/1-out actions, bracketed [guards] on decision diamonds, merge diamonds, initial/final nodes." vertex="1" parent="1" style="text;html=1;fontSize=12;fontStyle=2;align=left;verticalAlign=middle;fontColor=#475569;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="46" width="1380" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_actor" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;">
+          <mxGeometry x="40" y="85" width="400" height="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_actor_h" value="&lt;b&gt;Actor (User / Mechanic / Admin)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1E3A8A;strokeColor=#334155;strokeWidth=1.6;align=center;verticalAlign=middle;fontSize=13;fontColor=#FFFFFF;">
+          <mxGeometry x="40" y="85" width="400" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_client" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;">
+          <mxGeometry x="440" y="85" width="450" height="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_client_h" value="&lt;b&gt;React SPA (AuthPanel &amp;amp; RoleSessionContext)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0369A1;strokeColor=#334155;strokeWidth=1.6;align=center;verticalAlign=middle;fontSize=13;fontColor=#FFFFFF;">
+          <mxGeometry x="440" y="85" width="450" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_api" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;">
+          <mxGeometry x="890" y="85" width="510" height="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="sw_api_h" value="&lt;b&gt;Express API, Auth Middleware &amp;amp; MongoDB&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#047857;strokeColor=#334155;strokeWidth=1.6;align=center;verticalAlign=middle;fontSize=13;fontColor=#FFFFFF;">
+          <mxGeometry x="890" y="85" width="510" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="st" value="" vertex="1" parent="1" style="ellipse;html=1;shape=startState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="225" y="125" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="Open Portal Auth Screen&lt;br&gt;(/user, /mechanic, or /admin)" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="125" y="175" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_flow" value="Action?" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="205" y="250" width="70" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_in" value="Fill Registration Form&lt;br&gt;(Name, Email, Phone, Password,&lt;br&gt;Vehicle/Location &amp;amp; Categories)" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="110" y="345" width="235" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_val" value="Validate Inputs &amp;amp; Submit&lt;br&gt;POST /api/v1/{role}/auth/register" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="525" y="345" width="270" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_dup" value="Unique?" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1095" y="345" width="64" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_err" value="Return HTTP 409&lt;br&gt;Duplicate Conflict" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="1210" y="275" width="165" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="end_dup" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="1277" y="210" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="reg_save" value="Hash Password (bcryptjs) &amp;amp; Save&lt;br&gt;(Mechanic status=&amp;#x27;Pending&amp;#x27;; User active)" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#DCFCE7;strokeColor=#047857;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="980" y="440" width="290" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_role" value="Role?" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1095" y="525" width="64" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mech_wait" value="Notify: Awaiting&lt;br&gt;Admin Approval" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="1205" y="524" width="175" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="end_wait" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="1277" y="610" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="otp_req" value="Request Password Reset&lt;br&gt;(Enter Registered Email)" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="110" y="535" width="235" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="otp_gen" value="Generate 6-Digit CSPRNG OTP,&lt;br&gt;Store SHA-256 Hash + 15m Expiry,&lt;br&gt;Send Email (SMTP / Dev Preview)" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#DCFCE7;strokeColor=#047857;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="965" y="620" width="310" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="otp_enter" value="Submit Email, OTP &amp;amp; New Password&lt;br&gt;POST .../auth/reset-password" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="525" y="700" width="270" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_otp" value="Valid?" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1095" y="698" width="64" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="otp_err" value="Return HTTP 400&lt;br&gt;Invalid/Expired OTP" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="1210" y="698" width="165" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="end_otp_err" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="1277" y="775" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="otp_save" value="Update Password Hash (bcrypt) &amp;amp;&lt;br&gt;Clear resetToken / tokenExpiry" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#DCFCE7;strokeColor=#047857;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="970" y="795" width="300" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="m_login" value="" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="215" y="798" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="login_in" value="Enter Credentials (Ident + Password)&lt;br&gt;&amp;amp; Submit Login" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="115" y="880" width="250" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="login_api" value="POST /api/v1/{role}/auth/login" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="525" y="880" width="270" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dec_auth" value="Valid &amp;amp;&lt;br&gt;Allowed?" vertex="1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=11;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1090" y="878" width="74" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="auth_fail" value="Return 401/403&lt;br&gt;(Invalid/Pending/Blocked)" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FEE2E2;strokeColor=#B91C1C;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="1210" y="880" width="165" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="end_auth_fail" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="1277" y="965" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="issue_jwt" value="Issue JWT Access Token (1h) &amp;amp;&lt;br&gt;Rotating SHA-256 RefreshToken (7d)" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#DCFCE7;strokeColor=#047857;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="970" y="975" width="300" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="save_sess" value="Store Session in RoleSessionContext&lt;br&gt;&amp;amp; Redirect to Role Dashboard" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.8;fontSize=11.5;fontColor=#0F172A;">
+          <mxGeometry x="520" y="977" width="275" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="end_ok" value="" vertex="1" parent="1" style="ellipse;html=1;shape=endState;fillColor=#111827;strokeColor=#111827;">
+          <mxGeometry x="225" y="987" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" edge="1" parent="1" source="st" target="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" edge="1" parent="1" source="a1" target="dec_flow" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="[Register]" edge="1" parent="1" source="dec_flow" target="reg_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="175" y="276" />
+              <mxPoint x="175" y="315" />
+              <mxPoint x="227" y="315" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="[Forgot Password]" edge="1" parent="1" source="dec_flow" target="otp_req" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="65" y="286" />
+              <mxPoint x="65" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="[Login]" edge="1" parent="1" source="dec_flow" target="m_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="385" y="276" />
+              <mxPoint x="385" y="765" />
+              <mxPoint x="239" y="765" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" edge="1" parent="1" source="reg_in" target="reg_val" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" edge="1" parent="1" source="reg_val" target="dec_dup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="[No]" edge="1" parent="1" source="dec_dup" target="reg_err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" edge="1" parent="1" source="reg_err" target="end_dup" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="[Yes]" edge="1" parent="1" source="dec_dup" target="reg_save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" edge="1" parent="1" source="reg_save" target="dec_role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="[Mechanic]" edge="1" parent="1" source="dec_role" target="mech_wait" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="" edge="1" parent="1" source="mech_wait" target="end_wait" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="[User]" edge="1" parent="1" source="dec_role" target="issue_jwt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="550" />
+              <mxPoint x="930" y="1002" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="" edge="1" parent="1" source="otp_req" target="otp_gen" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="560" />
+              <mxPoint x="480" y="649" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="" edge="1" parent="1" source="otp_gen" target="otp_enter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="915" y="666" />
+              <mxPoint x="915" y="715" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="" edge="1" parent="1" source="otp_enter" target="dec_otp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="[No]" edge="1" parent="1" source="dec_otp" target="otp_err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="" edge="1" parent="1" source="otp_err" target="end_otp_err" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="[Yes]" edge="1" parent="1" source="dec_otp" target="otp_save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" edge="1" parent="1" source="otp_save" target="m_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" edge="1" parent="1" source="m_login" target="login_in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" edge="1" parent="1" source="login_in" target="login_api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="" edge="1" parent="1" source="login_api" target="dec_auth" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="[No]" edge="1" parent="1" source="dec_auth" target="auth_fail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="" edge="1" parent="1" source="auth_fail" target="end_auth_fail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="[Yes]" edge="1" parent="1" source="dec_auth" target="issue_jwt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="" edge="1" parent="1" source="issue_jwt" target="save_sess" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="" edge="1" parent="1" source="save_sess" target="end_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E293B;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,44 @@
+{
+  "name": "orvba",
+  "version": "3.0.0",
+  "description": "On Road Vehicle Breakdown Assistance Platform",
+  "main": "server.js",
+  "scripts": {
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node server.js",
+    "migrate": "node src/db/migrate.js",
+    "seed": "node src/db/seed.js",
+    "db:export": "node src/db/exportDb.js",
+    "db:import": "node src/db/importDb.js",
+    "db:import:sample": "node src/db/importSample.js",
+    "test": "node tests/run-tests.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.6.3",
+    "react": "^18.3.1",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.18.7",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.3"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
+  }
+}

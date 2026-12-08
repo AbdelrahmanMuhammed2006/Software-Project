@@ -1,0 +1,197 @@
+{
+  "type": "synthetic-sample-dataset",
+  "database": "orvba_web_local",
+  "containsProductionData": false,
+  "containsUsableCredentials": false,
+  "notes": [
+    "All identities, phone numbers, request details, payment references, and token hashes are synthetic.",
+    "Password fields are bcrypt hashes of discarded random values; they cannot be used as demo login credentials.",
+    "Attachment metadata is illustrative only; its sample URL does not identify a real file."
+  ],
+  "collections": {
+    "admins": [
+      {
+        "_id": "111111111111111111111111",
+        "username": "sample-admin",
+        "password": "$2a$10$Pgkrej9/0liMrh6CaOHR7OjFYDHTbKou0QJ7p4ejnG2B5T052zlHq",
+        "name": "Sample Administrator",
+        "createdAt": "2026-01-15T09:00:00.000Z",
+        "updatedAt": "2026-01-15T09:00:00.000Z"
+      }
+    ],
+    "users": [
+      {
+        "_id": "222222222222222222222222",
+        "name": "Sample Vehicle Owner",
+        "email": "sample.owner@example.invalid",
+        "phone": "+1-202-555-0100",
+        "password": "$2a$10$9yt5wM7/gUMIVOiZ09T6/eLwUyEfWhNaB/TRe6E396Qk8Jmswrxt6",
+        "vehicleInfo": "Sample sedan",
+        "resetToken": null,
+        "tokenExpiry": null,
+        "createdAt": "2026-01-15T09:05:00.000Z",
+        "updatedAt": "2026-01-15T09:05:00.000Z"
+      }
+    ],
+    "mechanics": [
+      {
+        "_id": "333333333333333333333333",
+        "name": "Sample Roadside Mechanic",
+        "email": "sample.mechanic@example.invalid",
+        "phone": "+1-202-555-0101",
+        "password": "$2a$10$0my8LV47etsCGNGXthRvI.XXAAVvYHQXkfU7S5MdkBTC38dPjlybu",
+        "location": "Sample City",
+        "coordinates": {
+          "lat": 30.0444,
+          "lng": 31.2357
+        },
+        "specialty": "Battery and tire assistance",
+        "categories": [
+          "444444444444444444444444"
+        ],
+        "status": "Allowed",
+        "isAvailable": true,
+        "averageRating": 4.5,
+        "ratingCount": 1,
+        "completedJobs": 1,
+        "resetToken": null,
+        "tokenExpiry": null,
+        "createdAt": "2026-01-15T09:10:00.000Z",
+        "updatedAt": "2026-01-15T09:10:00.000Z"
+      }
+    ],
+    "servicecategories": [
+      {
+        "_id": "444444444444444444444444",
+        "name": "Sample Battery Assistance",
+        "slug": "sample-battery-assistance",
+        "description": "Synthetic service category for local demonstrations.",
+        "baseEstimate": 30,
+        "icon": "fa-car-battery",
+        "isActive": true,
+        "createdAt": "2026-01-15T09:00:00.000Z",
+        "updatedAt": "2026-01-15T09:00:00.000Z"
+      }
+    ],
+    "requests": [
+      {
+        "_id": "555555555555555555555555",
+        "requestType": "broadcast",
+        "userId": "222222222222222222222222",
+        "mechanicId": "333333333333333333333333",
+        "categoryId": "444444444444444444444444",
+        "targetMechanicIds": [
+          "333333333333333333333333"
+        ],
+        "declinedBy": [],
+        "attachments": [
+          "777777777777777777777777"
+        ],
+        "issueDescription": "Synthetic flat-battery assistance request.",
+        "vehicleInfo": "Sample sedan",
+        "urgency": "Normal",
+        "location": "Sample City, Demo District",
+        "coordinates": {
+          "lat": 30.0444,
+          "lng": 31.2357
+        },
+        "radiusKm": 25,
+        "estimatedCost": 30,
+        "status": "Completed",
+        "rating": 5,
+        "review": "Synthetic sample feedback.",
+        "acceptedAt": "2026-01-15T09:20:00.000Z",
+        "completedAt": "2026-01-15T10:00:00.000Z",
+        "expiresAt": "2026-01-15T11:00:00.000Z",
+        "createdAt": "2026-01-15T09:15:00.000Z",
+        "updatedAt": "2026-01-15T10:00:00.000Z"
+      }
+    ],
+    "messages": [
+      {
+        "_id": "666666666666666666666666",
+        "requestId": "555555555555555555555555",
+        "senderId": "222222222222222222222222",
+        "senderRole": "user",
+        "senderName": "Sample Vehicle Owner",
+        "body": "This is synthetic conversation content.",
+        "readAt": "2026-01-15T09:25:00.000Z",
+        "createdAt": "2026-01-15T09:22:00.000Z",
+        "updatedAt": "2026-01-15T09:25:00.000Z"
+      }
+    ],
+    "attachments": [
+      {
+        "_id": "777777777777777777777777",
+        "requestId": "555555555555555555555555",
+        "uploadedById": "222222222222222222222222",
+        "uploadedByRole": "user",
+        "originalName": "sample-breakdown-photo.jpg",
+        "filename": "synthetic-sample-image-not-included.jpg",
+        "mimeType": "image/jpeg",
+        "sizeBytes": 0,
+        "url": "https://example.invalid/orvba-sample-image.jpg",
+        "createdAt": "2026-01-15T09:16:00.000Z",
+        "updatedAt": "2026-01-15T09:16:00.000Z"
+      }
+    ],
+    "payments": [
+      {
+        "_id": "888888888888888888888888",
+        "requestId": "555555555555555555555555",
+        "userId": "222222222222222222222222",
+        "mechanicId": "333333333333333333333333",
+        "amount": 30,
+        "currency": "USD",
+        "method": "cash",
+        "status": "Paid",
+        "transactionRef": "SAMPLE-NOT-A-REAL-TRANSACTION",
+        "notes": "Synthetic payment-state record; no payment was processed.",
+        "paidAt": "2026-01-15T10:00:00.000Z",
+        "createdAt": "2026-01-15T09:55:00.000Z",
+        "updatedAt": "2026-01-15T10:00:00.000Z"
+      }
+    ],
+    "feedbacks": [
+      {
+        "_id": "999999999999999999999999",
+        "senderId": "222222222222222222222222",
+        "senderRole": "user",
+        "senderName": "Sample Vehicle Owner",
+        "category": "Service Quality",
+        "message": "Synthetic feedback record for local database testing.",
+        "createdAt": "2026-01-15T10:05:00.000Z",
+        "updatedAt": "2026-01-15T10:05:00.000Z"
+      }
+    ],
+    "refreshtokens": [
+      {
+        "_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "tokenId": "sample-revoked-token-id",
+        "subjectId": "222222222222222222222222",
+        "role": "user",
+        "tokenHash": "d3983c4a29751836769e8532b189699019cc50a0877652e3909d7777406f0c08",
+        "expiresAt": "2099-01-15T09:00:00.000Z",
+        "revokedAt": "2026-01-15T10:00:00.000Z",
+        "replacedByTokenId": null,
+        "createdAt": "2026-01-15T09:20:00.000Z",
+        "updatedAt": "2026-01-15T10:00:00.000Z"
+      }
+    ],
+    "joblogs": [
+      {
+        "_id": "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "jobType": "analytics_snapshot",
+        "status": "completed",
+        "processedCount": 1,
+        "summary": "Synthetic analytics snapshot completed.",
+        "payload": {
+          "sample": true
+        },
+        "ranAt": "2026-01-15T10:10:00.000Z",
+        "createdAt": "2026-01-15T10:10:00.000Z",
+        "updatedAt": "2026-01-15T10:10:00.000Z"
+      }
+    ]
+  }
+}

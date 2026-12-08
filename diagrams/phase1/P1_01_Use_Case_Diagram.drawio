@@ -1,0 +1,408 @@
+<mxfile host="app.diagrams.net" agent="ORVBA-SE-Generator" version="24.7.0">
+  <diagram id="diagram_1" name="ORVBA (Phase 1) — Use-Case Diagram">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1580" pageHeight="1340" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diag_title" value="ORVBA (Phase 1) — Use-Case Diagram" vertex="1" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#0F172A;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="14" width="1520" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_subtitle" value="Lecture 4 UML Standard: Solid unarrowed lines (Actor-UC), hollow triangles (Actor Generalization), dashed open arrows (&amp;lt;&amp;lt;include&amp;gt;&amp;gt; / &amp;lt;&amp;lt;extend&amp;gt;&amp;gt; + Condition Notes)." vertex="1" parent="1" style="text;html=1;fontSize=12;fontStyle=2;align=left;verticalAlign=middle;fontColor=#475569;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="46" width="1520" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" value="ORVBA Full-Stack Roadside Assistance Platform" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F172A;strokeWidth=2;verticalAlign=top;align=center;fontSize=14;fontStyle=1;spacingTop=8;fontColor=#0F172A;">
+          <mxGeometry x="410" y="80" width="1130" height="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="act_base" value="AccountHolder&lt;br&gt;{abstract}" vertex="1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#1E3A8A;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="105" y="115" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_admin" value="Administrator" vertex="1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#1E3A8A;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="285" y="225" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_member" value="RegisteredMember&lt;br&gt;{abstract}" vertex="1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#1E3A8A;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="105" y="370" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_user" value="Vehicle Owner&lt;br&gt;(User)" vertex="1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#1E3A8A;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="45" y="700" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="act_mech" value="Roadside&lt;br&gt;Mechanic" vertex="1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#E0F2FE;strokeColor=#1E3A8A;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="235" y="700" width="45" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" value="UC-02: Login &amp;amp; Refresh JWT" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="115" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_logout" value="UC-03: Logout &amp;amp; Revoke Token" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="850" y="115" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_otp" value="UC-04: Reset Password (6-Digit OTP)" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="252" width="270" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="note_otp" value="Condition: [User or Mechanic forgot password]&lt;br&gt;Extension Point: before authentication" vertex="1" parent="1" style="shape=note;whiteSpace=wrap;backgroundOutline=1;size=14;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=1.5;align=left;verticalAlign=top;spacing=8;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="850" y="248" width="310" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reg" value="UC-01: Register Account" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="345" width="250" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_prof" value="UC-05: Manage Profile &amp;amp; Password" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="425" width="270" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_fb" value="UC-15: Submit Platform Feedback" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="505" width="270" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_vet" value="UC-16: Vet Mechanics (Allow/Block)" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1190" y="285" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_cat" value="UC-17: Manage Service Categories" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1190" y="355" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_audit" value="UC-18: Audit Users, Requests &amp;amp; Payments" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1190" y="425" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_mod" value="UC-19: Moderate Feedback" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1190" y="495" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_jobs" value="UC-20: Run &amp;amp; View Background Jobs" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1190" y="565" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_kpi" value="UC-21: View KPIs &amp;amp; Chart Analytics" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1190" y="635" width="280" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_search" value="UC-06: Search &amp;amp; Filter Mechanics" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="620" width="270" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_req" value="UC-07: Submit Breakdown Request&lt;br&gt;(Broadcast / Direct)" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="705" width="290" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_match" value="Match Nearby Online&lt;br&gt;Mechanics (Haversine)" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#1E40AF;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="910" y="665" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_photo" value="Upload Breakdown&lt;br&gt;Photo Attachment" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="910" y="750" width="230" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="note_photo" value="Condition: [User attaches diagnostic image]&lt;br&gt;Extension Point: during request creation" vertex="1" parent="1" style="shape=note;whiteSpace=wrap;backgroundOutline=1;size=14;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=1.5;align=left;verticalAlign=top;spacing=8;fontSize=11;fontColor=#1E293B;">
+          <mxGeometry x="1195" y="745" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_track" value="UC-08: Track &amp;amp; Cancel Pending Request" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="795" width="290" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_rate" value="UC-09: Rate &amp;amp; Review Completed Repair" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="875" width="290" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_chat" value="UC-13: Live Request Chat" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="965" width="260" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_pay" value="UC-14: Pay Service Invoice" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="500" y="1050" width="260" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_avail" value="UC-10: Toggle Availability (Online/Offline)" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="900" y="895" width="270" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_claim" value="UC-11: View, Claim or Dismiss Broadcast" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="900" y="975" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_lock" value="Atomic First-Accept-Wins&lt;br&gt;State Lock" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#065F46;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="1235" y="975" width="245" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_status" value="UC-12: Update Assigned Job Status" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="900" y="1060" width="280" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_inv" value="UC-14a: Issue Digital Service Invoice" vertex="1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.8;fontSize=12;fontStyle=1;fontColor=#0F172A;">
+          <mxGeometry x="900" y="1140" width="280" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="gen_member_base" value="" edge="1" parent="1" style="rounded=0;html=1;strokeColor=#1E3A8A;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=11;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="127" y="368" as="sourcePoint" />
+            <mxPoint x="127" y="232" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen_admin_base" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=11;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="283" y="250" as="sourcePoint" />
+            <mxPoint x="158" y="155" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="220" y="250" />
+              <mxPoint x="220" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen_user_member" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=11;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="67" y="698" as="sourcePoint" />
+            <mxPoint x="115" y="488" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="67" y="540" />
+              <mxPoint x="115" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gen_mech_member" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1E3A8A;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=0;endSize=11;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="698" as="sourcePoint" />
+            <mxPoint x="142" y="488" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="257" y="540" />
+              <mxPoint x="142" y="540" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_base_login" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="143" as="sourcePoint" />
+            <mxPoint x="500" y="143" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_base_logout" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="130" as="sourcePoint" />
+            <mxPoint x="850" y="143" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="390" y="130" />
+              <mxPoint x="390" y="98" />
+              <mxPoint x="820" y="98" />
+              <mxPoint x="820" y="143" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mem_uc_reg" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="415" as="sourcePoint" />
+            <mxPoint x="500" y="373" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="365" y="415" />
+              <mxPoint x="365" y="373" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mem_uc_prof" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="415" as="sourcePoint" />
+            <mxPoint x="500" y="453" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="365" y="415" />
+              <mxPoint x="365" y="453" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mem_uc_fb" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="156" y="415" as="sourcePoint" />
+            <mxPoint x="500" y="533" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="365" y="415" />
+              <mxPoint x="365" y="533" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_adm_uc_vet" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="336" y="265" as="sourcePoint" />
+            <mxPoint x="1190" y="312" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="395" y="265" />
+              <mxPoint x="395" y="305" />
+              <mxPoint x="1145" y="305" />
+              <mxPoint x="1145" y="312" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_adm_uc_cat" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="336" y="265" as="sourcePoint" />
+            <mxPoint x="1190" y="382" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="395" y="265" />
+              <mxPoint x="395" y="305" />
+              <mxPoint x="1145" y="305" />
+              <mxPoint x="1145" y="382" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_adm_uc_audit" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="336" y="265" as="sourcePoint" />
+            <mxPoint x="1190" y="452" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="395" y="265" />
+              <mxPoint x="395" y="305" />
+              <mxPoint x="1145" y="305" />
+              <mxPoint x="1145" y="452" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_adm_uc_mod" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="336" y="265" as="sourcePoint" />
+            <mxPoint x="1190" y="522" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="395" y="265" />
+              <mxPoint x="395" y="305" />
+              <mxPoint x="1145" y="305" />
+              <mxPoint x="1145" y="522" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_adm_uc_jobs" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="336" y="265" as="sourcePoint" />
+            <mxPoint x="1190" y="592" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="395" y="265" />
+              <mxPoint x="395" y="305" />
+              <mxPoint x="1145" y="305" />
+              <mxPoint x="1145" y="592" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_adm_uc_kpi" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C2410C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="336" y="265" as="sourcePoint" />
+            <mxPoint x="1190" y="662" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="395" y="265" />
+              <mxPoint x="395" y="305" />
+              <mxPoint x="1145" y="305" />
+              <mxPoint x="1145" y="662" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_usr_uc_search" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="92" y="725" as="sourcePoint" />
+            <mxPoint x="500" y="648" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="180" y="725" />
+              <mxPoint x="180" y="648" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_usr_uc_req" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="42" y="745" as="sourcePoint" />
+            <mxPoint x="500" y="736" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="22" y="745" />
+              <mxPoint x="22" y="736" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_usr_uc_track" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="42" y="745" as="sourcePoint" />
+            <mxPoint x="500" y="823" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="22" y="745" />
+              <mxPoint x="22" y="823" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_usr_uc_rate" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="42" y="745" as="sourcePoint" />
+            <mxPoint x="500" y="903" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="22" y="745" />
+              <mxPoint x="22" y="903" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_usr_uc_chat" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="42" y="745" as="sourcePoint" />
+            <mxPoint x="500" y="993" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="22" y="745" />
+              <mxPoint x="22" y="993" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_usr_uc_pay" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="42" y="745" as="sourcePoint" />
+            <mxPoint x="500" y="1078" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="22" y="745" />
+              <mxPoint x="22" y="1078" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mch_uc_avail" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="835" as="sourcePoint" />
+            <mxPoint x="900" y="923" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="257" y="1215" />
+              <mxPoint x="845" y="1215" />
+              <mxPoint x="845" y="923" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mch_uc_claim" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="835" as="sourcePoint" />
+            <mxPoint x="900" y="1004" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="257" y="1215" />
+              <mxPoint x="845" y="1215" />
+              <mxPoint x="845" y="1004" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mch_uc_status" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="835" as="sourcePoint" />
+            <mxPoint x="900" y="1088" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="257" y="1215" />
+              <mxPoint x="845" y="1215" />
+              <mxPoint x="845" y="1088" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mch_uc_inv" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="257" y="835" as="sourcePoint" />
+            <mxPoint x="900" y="1168" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="257" y="1215" />
+              <mxPoint x="845" y="1215" />
+              <mxPoint x="845" y="1168" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a_mch_chat" value="" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=none;startArrow=none;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="745" as="sourcePoint" />
+            <mxPoint x="760" y="993" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="345" y="745" />
+              <mxPoint x="345" y="1135" />
+              <mxPoint x="815" y="1135" />
+              <mxPoint x="815" y="993" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ext_otp" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" edge="1" parent="1" source="uc_otp" target="uc_login" style="rounded=0;html=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_otp_link" value="" edge="1" parent="1" style="dashed=1;dashPattern=6 6;endArrow=none;startArrow=none;html=1;strokeColor=#94A3B8;strokeWidth=1.4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="850" y="278" as="sourcePoint" />
+            <mxPoint x="635" y="211" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="inc_match" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" edge="1" parent="1" source="uc_req" target="uc_match" style="rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_photo" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" edge="1" parent="1" source="uc_photo" target="uc_req" style="rounded=0;html=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_photo_link" value="" edge="1" parent="1" source="note_photo" target="uc_photo" style="dashed=1;dashPattern=6 6;endArrow=none;startArrow=none;html=1;strokeColor=#94A3B8;strokeWidth=1.4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc_lock" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" edge="1" parent="1" source="uc_claim" target="uc_lock" style="rounded=0;html=1;strokeColor=#065F46;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,205 @@
+<mxfile host="app.diagrams.net" agent="ORVBA-SE-Generator" version="24.7.0">
+  <diagram id="diagram_1" name="ORVBA (Phase 2) — 3-Tier System Architec">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="diag_title" value="ORVBA (Phase 2) — 3-Tier System Architecture &amp;amp; Applied Architectural Patterns" vertex="1" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#0F172A;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="14" width="1560" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="diag_subtitle" value="Lecture 8 &amp;amp; Architecture Lab: 3-Tier Client-Server + MVC + Publish-Subscribe (Socket.IO / SSE) + Middleware Pipeline." vertex="1" parent="1" style="text;html=1;fontSize=12;fontStyle=2;align=left;verticalAlign=middle;fontColor=#475569;strokeColor=none;fillColor=none;">
+          <mxGeometry x="30" y="46" width="1560" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="pat_bar" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#3730A3;strokeWidth=1.8;">
+          <mxGeometry x="40" y="82" width="1540" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="pat_bar_h" value="&lt;b&gt;APPLIED ARCHITECTURAL PATTERNS&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#312E81;strokeColor=#3730A3;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="40" y="82" width="1540" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pat_bar_b" value="1) Client-Server (3-Tier Layered)   |   2) Model-View-Controller (MVC)   |   3) Publish-Subscribe / Event-Driven (Socket.IO &amp;amp; SSE)   |   4) Pipeline / Front-Controller Middleware" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="40" y="114" width="1540" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;">
+          <mxGeometry x="40" y="175" width="450" height="845" as="geometry" />
+        </mxCell>
+        <mxCell id="t1_h" value="&lt;b&gt;TIER 1: PRESENTATION LAYER (React 18 + Bootstrap 5 SPA)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1D4ED8;strokeColor=#334155;strokeWidth=1.6;align=center;verticalAlign=middle;fontSize=13;fontColor=#FFFFFF;">
+          <mxGeometry x="40" y="175" width="450" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="c_views" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;strokeWidth=1.8;">
+          <mxGeometry x="70" y="230" width="390" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c_views_h" value="&lt;b&gt;Role-Isolated UI Views (MVC View)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E40AF;strokeColor=#1D4ED8;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="70" y="230" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_views_b" value="- HomePage (/): Landing &amp;amp; Portal Cards&lt;br&gt;- UserPortalPage (/user): Search, Broadcast/Direct, Chat, Pay, Rate&lt;br&gt;- MechanicPortalPage (/mechanic): Toggle Online, Claim Queue, Invoice&lt;br&gt;- AdminPortalPage (/admin): Chart.js Analytics, Vet, Categories, Jobs&lt;br&gt;- WorkspacePage (/workspace): Simultaneous 3-Role Split View" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="70" y="262" width="390" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ctx" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0369A1;strokeWidth=1.8;">
+          <mxGeometry x="70" y="470" width="390" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ctx_h" value="&lt;b&gt;Client Session &amp;amp; Socket Manager&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0284C7;strokeColor=#0369A1;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="70" y="470" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ctx_b" value="- RoleSessionContext (sessionStorage + Remember-Me)&lt;br&gt;- Auto JWT Refresh-Token Rotation Interceptor&lt;br&gt;- ProtectedPortalGuard (Client Route Protection)&lt;br&gt;- Socket.IO Client Hook (createRoleSocket)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="70" y="502" width="390" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="c_assets" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;">
+          <mxGeometry x="70" y="675" width="390" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="c_assets_h" value="&lt;b&gt;Responsive Styling &amp;amp; Charts&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="70" y="675" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_assets_b" value="- Bootstrap 5 Responsive Grid (Mobile / Tablet / Desktop)&lt;br&gt;- Chart.js + react-chartjs-2 Telemetry Visuals&lt;br&gt;- HTML5 Geolocation API (Optional GPS Autofill)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="70" y="707" width="390" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="c_actors" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;strokeWidth=1.8;">
+          <mxGeometry x="70" y="855" width="390" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c_actors_h" value="&lt;b&gt;External Browser Clients&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D97706;strokeColor=#B45309;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="70" y="855" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_actors_b" value="- Vehicle Owners (Drivers on Mobile/Desktop)&lt;br&gt;- Roadside Mechanics / Workshops&lt;br&gt;- System Administrators" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="70" y="887" width="390" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;">
+          <mxGeometry x="535" y="175" width="560" height="845" as="geometry" />
+        </mxCell>
+        <mxCell id="t2_h" value="&lt;b&gt;TIER 2: APPLICATION &amp;amp; REAL-TIME LAYER (Node.js / Express)&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#0F766E;strokeColor=#334155;strokeWidth=1.6;align=center;verticalAlign=middle;fontSize=13;fontColor=#FFFFFF;">
+          <mxGeometry x="535" y="175" width="560" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="s_mw" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.8;">
+          <mxGeometry x="565" y="230" width="500" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s_mw_h" value="&lt;b&gt;Security &amp;amp; Ingestion Pipeline (Middleware)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#047857;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="565" y="230" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s_mw_b" value="- Helmet Headers, Exact CORS Allowlist, express-rate-limit&lt;br&gt;- sanitizeInput (NoSQL Operator Stripping), JSON Body Limit&lt;br&gt;- JWT &amp;amp; RBAC Guard (requireUser / requireMechanic / requireAdmin)&lt;br&gt;- Multer Image Upload Filter (5MB, JPEG/PNG/WEBP/GIF)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="565" y="262" width="500" height="101" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ctrl" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=1.8;">
+          <mxGeometry x="565" y="390" width="500" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ctrl_h" value="&lt;b&gt;Versioned REST Routes &amp;amp; Controllers (/api/v1)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#166534;strokeColor=#15803D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="565" y="390" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ctrl_b" value="- publicRoutes: /categories, /uploads, /health, /docs&lt;br&gt;- UserController: auth, search, broadcast, direct, cancel, rate, feedback&lt;br&gt;- MechanicController: auth, availability, claim, dismiss, status&lt;br&gt;- AdminController: overview, vet, categories, audit, jobs&lt;br&gt;- ChatPaymentController: messages, invoices, payment state" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="565" y="422" width="500" height="151" as="geometry" />
+        </mxCell>
+        <mxCell id="s_pat" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6D28D9;strokeWidth=1.8;">
+          <mxGeometry x="565" y="605" width="500" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="s_pat_h" value="&lt;b&gt;Domain Services &amp;amp; Design Patterns&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5B21B6;strokeColor=#6D28D9;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="565" y="605" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s_pat_b" value="- DatabaseManager [Singleton]: Single shared Mongoose connection&lt;br&gt;- RealtimeEventHub [Singleton + Observer]: Socket.IO &amp;amp; SSE Pub-Sub&lt;br&gt;- DispatchMatcher [Strategy / Delegation]: Geo Haversine vs Text Overlap&lt;br&gt;- OtpDeliveryService [Delegation]: SMTP Mailer vs Dev OTP Preview&lt;br&gt;- JobQueue Worker: Stale Broadcast Auto-Expiry &amp;amp; Analytics Snapshots" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="565" y="637" width="500" height="181" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;">
+          <mxGeometry x="565" y="850" width="500" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_h" value="&lt;b&gt;API Docs &amp;amp; Centralized Error Handling&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#475569;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="565" y="850" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="s_err_b" value="- Swagger UI / OpenAPI 3.0 Spec (/api/v1/docs &amp;amp; /api/v1/openapi.json)&lt;br&gt;- globalErrorHandler (AppError, 409 Conflict, Validation, CORS, Multer)&lt;br&gt;- Health Telemetry (/api/health, /api/v1/health)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="565" y="882" width="500" height="101" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.6;">
+          <mxGeometry x="1140" y="175" width="440" height="845" as="geometry" />
+        </mxCell>
+        <mxCell id="t3_h" value="&lt;b&gt;TIER 3: DATA PERSISTENCE &amp;amp; INFRASTRUCTURE&lt;/b&gt;" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#92400E;strokeColor=#334155;strokeWidth=1.6;align=center;verticalAlign=middle;fontSize=13;fontColor=#FFFFFF;">
+          <mxGeometry x="1140" y="175" width="440" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="d_mongo" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#B45309;strokeWidth=1.8;">
+          <mxGeometry x="1170" y="230" width="380" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="d_mongo_h" value="&lt;b&gt;MongoDB Atlas / Mongoose ODM&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B45309;strokeColor=#B45309;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="1170" y="230" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d_mongo_b" value="- 11 Normalized Collections:&lt;br&gt;  admins, users, mechanics, servicecategories,&lt;br&gt;  requests, messages, attachments, payments,&lt;br&gt;  feedbacks, refreshtokens, joblogs&lt;br&gt;- 23 Declared Indexes + 11 _id = 34 Indexes&lt;br&gt;- Atomic findOneAndUpdate Concurrency Control&lt;br&gt;- TTL Auto-Purge on RefreshToken.expiresAt" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1170" y="262" width="380" height="216" as="geometry" />
+        </mxCell>
+        <mxCell id="d_disk" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.8;">
+          <mxGeometry x="1170" y="515" width="380" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="d_disk_h" value="&lt;b&gt;Media File Storage (/uploads)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#475569;strokeColor=#475569;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="1170" y="515" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d_disk_b" value="- Local Ephemeral Disk Storage via Multer&lt;br&gt;- Static Express Serving (/uploads/&amp;lt;uuid&amp;gt;.ext)&lt;br&gt;- Metadata persisted in Attachment Collection" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1170" y="547" width="380" height="111" as="geometry" />
+        </mxCell>
+        <mxCell id="d_deploy" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=1.8;">
+          <mxGeometry x="1170" y="695" width="380" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="d_deploy_h" value="&lt;b&gt;Deployment &amp;amp; CI/CD Pipeline&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E40AF;strokeColor=#1E40AF;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="1170" y="695" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d_deploy_b" value="- Docker Container Build + Render HTTPS Service&lt;br&gt;- GitHub Actions CI/CD Automated Verification&lt;br&gt;- Node Native Test Runner + Supertest (35 Tests)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1170" y="727" width="380" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="d_smtp" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.8;">
+          <mxGeometry x="1170" y="880" width="380" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="d_smtp_h" value="&lt;b&gt;External SMTP Service (Optional)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#B91C1C;strokeColor=#B91C1C;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+          <mxGeometry x="1170" y="880" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d_smtp_b" value="- Nodemailer SMTP Transport for 6-Digit OTP&lt;br&gt;- Environment-Driven Secrets (runtime.js)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+          <mxGeometry x="1170" y="912" width="380" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="HTTPS UI" edge="1" parent="1" source="c_actors" target="c_views" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1D4ED8;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="920" />
+              <mxPoint x="475" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c2" value="REST /api/v1&lt;br&gt;+ Bearer JWT" edge="1" parent="1" source="c_ctx" target="s_mw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0369A1;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="512" y="531" />
+              <mxPoint x="512" y="297" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c3" value="WebSocket (WSS)&lt;br&gt;+ SSE Push" edge="1" parent="1" source="s_pat" target="c_ctx" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=0;exitY=0.45;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="512" y="702" />
+              <mxPoint x="512" y="601" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c4" value="" edge="1" parent="1" source="s_mw" target="s_ctrl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" edge="1" parent="1" source="s_ctrl" target="s_pat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6D28D9;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Mongoose ODM&lt;br&gt;/ TLS" edge="1" parent="1" source="s_pat" target="d_mongo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B45309;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1118" y="670" />
+              <mxPoint x="1118" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" value="Multer Stream" edge="1" parent="1" source="s_ctrl" target="d_disk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1118" y="528" />
+              <mxPoint x="1118" y="587" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" value="SMTP TLS" edge="1" parent="1" source="s_pat" target="d_smtp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B91C1C;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=open;endFill=0;endSize=9;startArrow=none;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1118" y="787" />
+              <mxPoint x="1118" y="932" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

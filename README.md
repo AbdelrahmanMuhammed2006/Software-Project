@@ -1,0 +1,73 @@
+# ORVBA — On Road Vehicle Breakdown Assistance Platform
+
+![Stack](https://img.shields.io/badge/Stack-MongoDB%20%7C%20Express%20%7C%20React%2018%20%7C%20Bootstrap%205%20%7C%20Socket.IO-0f172a)
+![Version](https://img.shields.io/badge/Version-3.0.0--SE-blue)
+![Architecture](https://img.shields.io/badge/Architecture-3--Tier%20MVC%20%2B%20GoF%20Patterns-4f46e5)
+
+A full-stack, real-time web application that connects stranded motorists with vetted roadside mechanics via GPS-assisted broadcast and direct dispatch, atomic first-accept-wins claiming, Socket.IO request-room chat, digital invoicing, and administrator oversight.
+
+---
+
+## Institutional Metadata & Team Roster
+
+| Attribute | Details |
+| :--- | :--- |
+| **University & Faculty** | Faculty of Computers & Information Systems — **Egyptian Chinese University (ECU)** |
+| **Course** | Software Engineering I (Phase 1 & Phase 2 Submission) |
+| **Supervision** | Dr. Heba Hamdy & Teaching Assistants |
+| **Documentation & Diagrams** | IEEE SRS ([Phase 1](docs/ORVBA_Phase1_SRS.docx) & [Phase 2](docs/ORVBA_Phase2_SRS.docx)) + 18 Draw.io Diagrams in `diagrams/` + [A1 Poster](docs/ORVBA_Project_Poster.pdf) |
+| **Project Tracking & Repo** | Atlassian Jira Cloud (`ORVBA` — 3 Sprints, `ORVBA-1..ORVBA-43`) · [GitHub Repo](https://github.com/AbdelrahmanMuhammed2006/Software-Project) |
+
+| Student Name | Student ID | Primary SE & Engineering Responsibilities |
+| :--- | :--- | :--- |
+| **Abdelrahman Mohamed** | `692400609` | System Architecture, Express MVC Backend, JWT/RefreshToken Auth, GoF Design Patterns (`Singleton`, `Observer`, `Delegation/Strategy`), Socket.IO Real-Time Hub |
+| **Yasmeen Ismail** | `692400072` | Database ERD & Specification (11 Mongoose Models + 23 Indexes), Migration/Seeding Scripts, OpenAPI 3.0 Docs, Verification & Pattern Tests |
+| **Youssef Mahmoud** | `692400642` | React 18 SPA & Bootstrap 5 Responsive Portals (`UserPortalPage`, `MechanicPortalPage`, `WorkspacePage`), RoleSessionContext, Activity & Sequence Modeling |
+| **Ahmed Haytham** | `692400385` | Admin Governance Center (`AdminPortalPage`, Chart.js KPIs, Background Job Logs), Use-Case Descriptions, Jira Scrum Backlog & Sprint Execution |
+| **Mark Nasser** | `692400387` | Requirements Engineering, State Machine / Communication / Object Diagrams, Black-Box EP/BVA & White-Box Test Case Design, Project Poster |
+
+---
+
+## Applied Architectural & GoF Design Patterns (`src/patterns/`)
+
+1. **3-Tier Layered MVC + Front-Controller Pipeline:** React 18 SPA View → Express Versioned Router & Security Middleware (`/api/v1`) → MVC Controllers → Mongoose ODM.
+2. **Singleton Pattern (`src/patterns/DatabaseManager.js`):** Private constructor guard + `DatabaseManager.getInstance()` ensures idempotent shared MongoDB connection management.
+3. **Singleton + Observer Pattern (`src/patterns/RealtimeEventHub.js`):** `RealtimeEventHub.getInstance()` maintains registered `IEventObserver` instances (`SocketObserver` & `SseObserver`) and fans out domain events cleanly.
+4. **Strategy & Delegation Pattern (`src/patterns/DispatchMatcher.js`):** `DispatchMatcher` delegates nearby mechanic scoring to interchangeable `IMatchingStrategy` implementations (`GeoHaversineStrategy` and `TextOverlapStrategy`).
+5. **Delegation Pattern (`src/patterns/OtpDeliveryService.js`):** `OtpDeliveryService` delegates 6-digit CSPRNG OTP transmission to `IOtpSender` delegates (`SmtpOtpSender` or `DemoOtpSender`).
+
+---
+
+## Core Modules (6 Implemented Modules)
+
+1. **User Role Management & RBAC Security Module:** Role-isolated portals (`User`, `Mechanic`, `Admin`), JWT (`1h`) + rotating SHA-256 `RefreshToken` (`7d`), `8+` char password enforcement, and 5-attempt CSPRNG OTP lockout.
+2. **Account & Mechanic Profile Manipulation Module:** Registration, profile/vehicle updates, password rotation, and Haversine + location token search filtering (`status='Allowed'`, `isAvailable=true`).
+3. **Service Resource & Category Control Module:** Admin CRUD for `ServiceCategory`, diagnostic photo `Attachment` uploads (Multer), `Request` records, digital `Payment` invoices, and general `Feedback` moderation.
+4. **Real-Time Dispatch, Claiming & Scheduling Module:** Broadcast dispatch with `expiresAt` TTL + Direct mechanic booking, conditional `findOneAndUpdate` atomic claim locking, `Pending -> Accepted -> In Progress -> Completed` state transitions (`Cancelled` / `Declined` terminals), and background job worker (`JobLog`).
+5. **Operational Analytics & KPI Reporting Module:** Live Admin KPI counters, Chart.js breakdowns (status, urgency, mechanic distribution), and JSON database export (`npm run db:export`).
+6. **Live Notification & Email Module:** Socket.IO rooms + SSE stream observers (`broadcast:new`, `broadcast:removed`, `request:updated`, `chat:message`, `payment:updated`, `admin:refresh`) and Nodemailer OTP emails.
+
+---
+
+## Project Layout
+
+- `client/` — React 18 + Vite + Bootstrap 5 responsive multi-portal frontend
+- `src/patterns/` — Explicit GoF OOP Design Pattern implementations (`DatabaseManager`, `RealtimeEventHub`, `DispatchMatcher`, `OtpDeliveryService`)
+- `src/models/` — 11 Mongoose collections (`Admin`, `User`, `Mechanic`, `ServiceCategory`, `Request`, `Message`, `Attachment`, `Payment`, `Feedback`, `RefreshToken`, `JobLog`)
+- `src/controllers/`, `src/routes/`, `src/middleware/`, `src/services/` — Express MVC API (`/api/v1`)
+- `diagrams/phase1/` & `diagrams/phase2/` — 18 Draw.io (`.drawio`) UML & Architecture diagrams (including Bonus Communication & Object UMLs)
+- `docs/` — Phase 1 & Phase 2 IEEE SRS (`.docx`), A1 Project Poster (`.pdf` / `.png`), `WIREFRAMES.md`, and live UI captures in `docs/report_assets/`
+- `tests/` — Automated unit, config, security, OpenAPI, sample-dataset, GoF pattern, and DB integration test suites (`40` passing tests)
+
+---
+
+## Local Setup, Build & Verification
+
+```bash
+npm install
+npm run build
+npm test
+npm start
+```
+
+> Configure `.env` using `.env.example` (`MONGO_URI`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`). When `127.0.0.1:27017` is not running locally, `tests/run-tests.js` runs all unit/config/openapi/security/sample/pattern suites and clearly skips the 20 MongoDB integration scenarios until a database connection is supplied.

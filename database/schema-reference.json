@@ -1,0 +1,62 @@
+{
+  "type": "schema-reference",
+  "title": "ORVBA MongoDB collections",
+  "containsAccountRecords": false,
+  "collections": [
+    {
+      "name": "admins",
+      "model": "Admin",
+      "purpose": "Administrator role definitions"
+    },
+    {
+      "name": "users",
+      "model": "User",
+      "purpose": "Vehicle-owner records"
+    },
+    {
+      "name": "mechanics",
+      "model": "Mechanic",
+      "purpose": "Service-provider role and availability metadata"
+    },
+    {
+      "name": "servicecategories",
+      "model": "ServiceCategory",
+      "purpose": "Breakdown service categories"
+    },
+    {
+      "name": "requests",
+      "model": "Request",
+      "purpose": "Roadside assistance requests and status"
+    },
+    {
+      "name": "messages",
+      "model": "Message",
+      "purpose": "Request conversations"
+    },
+    {
+      "name": "attachments",
+      "model": "Attachment",
+      "purpose": "Request file metadata"
+    },
+    {
+      "name": "payments",
+      "model": "Payment",
+      "purpose": "Service invoice and payment state"
+    },
+    {
+      "name": "feedbacks",
+      "model": "Feedback",
+      "purpose": "Service ratings and moderation state"
+    },
+    {
+      "name": "refreshtokens",
+      "model": "RefreshToken",
+      "purpose": "Refresh-session lifecycle metadata"
+    },
+    {
+      "name": "joblogs",
+      "model": "JobLog",
+      "purpose": "Background job and audit records"
+    }
+  ]
+}

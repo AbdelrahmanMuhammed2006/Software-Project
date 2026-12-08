@@ -1,0 +1,1746 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ORVBA Full-Stack Capstone API",
+    "version": "3.0.0",
+    "description": "On Road Vehicle Breakdown Assistance REST & Real-Time WebSocket API with Role-Based Access Control (User, Mechanic, Admin), Refresh Token Rotation, Broadcast First-Accept-Wins Dispatch, Chat, File Uploads, Invoices/Payments, and Background Jobs."
+  },
+  "servers": [
+    {
+      "url": "https://orvba-web.onrender.com",
+      "description": "Verified production origin"
+    },
+    {
+      "url": "http://localhost:3000",
+      "description": "Local development origin"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "api_health",
+        "tags": [
+          "System"
+        ],
+        "summary": "Check service and database health",
+        "responses": {
+          "200": {
+            "description": "Check service and database health"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/auth/login": {
+      "post": {
+        "operationId": "post_admin_auth_login",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Submit admin auth login",
+        "description": "Implements the POST route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/auth/logout": {
+      "post": {
+        "operationId": "post_admin_auth_logout",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Submit admin auth logout",
+        "description": "Implements the POST route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/auth/refresh": {
+      "post": {
+        "operationId": "post_admin_auth_refresh",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Submit admin auth refresh",
+        "description": "Implements the POST route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/categories": {
+      "get": {
+        "operationId": "get_admin_categories",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Read admin categories",
+        "description": "Implements the GET route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_admin_categories",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Submit admin categories",
+        "description": "Implements the POST route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/feedback": {
+      "get": {
+        "operationId": "get_admin_feedback",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Read admin feedback",
+        "description": "Implements the GET route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/feedback/{id}": {
+      "delete": {
+        "operationId": "delete_admin_feedback_id",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Delete admin feedback id",
+        "description": "Implements the DELETE route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/jobs": {
+      "get": {
+        "operationId": "get_admin_jobs",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Read admin jobs",
+        "description": "Implements the GET route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/jobs/run": {
+      "post": {
+        "summary": "Trigger background worker job manually",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Job completed and logged"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/mechanics": {
+      "get": {
+        "operationId": "get_admin_mechanics",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Read admin mechanics",
+        "description": "Implements the GET route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/mechanics/{id}/status": {
+      "patch": {
+        "operationId": "patch_admin_mechanics_id_status",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Update admin mechanics id status",
+        "description": "Implements the PATCH route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/overview": {
+      "get": {
+        "summary": "Get KPI totals and chart aggregation datasets",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Overview & chart metrics"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/password": {
+      "put": {
+        "operationId": "put_admin_password",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Update admin password",
+        "description": "Implements the PUT route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/payments": {
+      "get": {
+        "operationId": "get_admin_payments",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Read admin payments",
+        "description": "Implements the GET route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/requests": {
+      "get": {
+        "operationId": "get_admin_requests",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Read admin requests",
+        "description": "Implements the GET route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "operationId": "get_admin_users",
+        "tags": [
+          "Administrator"
+        ],
+        "summary": "Read admin users",
+        "description": "Implements the GET route registered in src/routes/adminRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "summary": "List active roadside service categories",
+        "responses": {
+          "200": {
+            "description": "Active service categories"
+          }
+        }
+      }
+    },
+    "/api/v1/docs": {
+      "get": {
+        "operationId": "api_v1_docs",
+        "tags": [
+          "System"
+        ],
+        "summary": "Open Swagger UI",
+        "responses": {
+          "200": {
+            "description": "Open Swagger UI"
+          }
+        }
+      }
+    },
+    "/api/v1/events/admin": {
+      "get": {
+        "operationId": "get_events_admin",
+        "tags": [
+          "Realtime events"
+        ],
+        "summary": "Read events admin",
+        "description": "Implements the GET route registered in src/routes/eventRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/mechanic": {
+      "get": {
+        "operationId": "get_events_mechanic",
+        "tags": [
+          "Realtime events"
+        ],
+        "summary": "Read events mechanic",
+        "description": "Implements the GET route registered in src/routes/eventRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/events/user": {
+      "get": {
+        "operationId": "get_events_user",
+        "tags": [
+          "Realtime events"
+        ],
+        "summary": "Read events user",
+        "description": "Implements the GET route registered in src/routes/eventRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "api_v1_health",
+        "tags": [
+          "System"
+        ],
+        "summary": "Check versioned service and database health",
+        "responses": {
+          "200": {
+            "description": "Check versioned service and database health"
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/auth/forgot-password": {
+      "post": {
+        "operationId": "post_mechanic_auth_forgot_password",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic auth forgot password",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/auth/login": {
+      "post": {
+        "operationId": "post_mechanic_auth_login",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic auth login",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/auth/logout": {
+      "post": {
+        "operationId": "post_mechanic_auth_logout",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic auth logout",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/auth/refresh": {
+      "post": {
+        "operationId": "post_mechanic_auth_refresh",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic auth refresh",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/auth/register": {
+      "post": {
+        "operationId": "post_mechanic_auth_register",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic auth register",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/auth/reset-password": {
+      "post": {
+        "operationId": "post_mechanic_auth_reset_password",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic auth reset password",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/availability": {
+      "patch": {
+        "operationId": "patch_mechanic_availability",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Update mechanic availability",
+        "description": "Implements the PATCH route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/broadcasts": {
+      "get": {
+        "summary": "Get nearby pending broadcast requests",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Open broadcasts"
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/broadcasts/{id}/accept": {
+      "post": {
+        "summary": "Atomically claim a broadcast request (first-to-accept wins)",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Claimed and removed from others"
+          },
+          "409": {
+            "description": "Already claimed"
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/mechanic/broadcasts/{id}/dismiss": {
+      "post": {
+        "operationId": "post_mechanic_broadcasts_id_dismiss",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic broadcasts id dismiss",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/feedback": {
+      "post": {
+        "operationId": "post_mechanic_feedback",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic feedback",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/password": {
+      "put": {
+        "operationId": "put_mechanic_password",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Update mechanic password",
+        "description": "Implements the PUT route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/profile": {
+      "get": {
+        "operationId": "get_mechanic_profile",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Read mechanic profile",
+        "description": "Implements the GET route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_mechanic_profile",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Update mechanic profile",
+        "description": "Implements the PUT route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/requests": {
+      "get": {
+        "operationId": "get_mechanic_requests",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Read mechanic requests",
+        "description": "Implements the GET route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/mechanic/requests/{id}/invoice": {
+      "post": {
+        "summary": "Issue or update service invoice for a request",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Invoice created"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/mechanic/requests/{id}/messages": {
+      "get": {
+        "operationId": "get_mechanic_requests_id_messages",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Read mechanic requests id messages",
+        "description": "Implements the GET route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post_mechanic_requests_id_messages",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Submit mechanic requests id messages",
+        "description": "Implements the POST route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mechanic/requests/{id}/status": {
+      "patch": {
+        "operationId": "patch_mechanic_requests_id_status",
+        "tags": [
+          "Mechanic"
+        ],
+        "summary": "Update mechanic requests id status",
+        "description": "Implements the PATCH route registered in src/routes/mechanicRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "operationId": "api_v1_openapi_json",
+        "tags": [
+          "System"
+        ],
+        "summary": "Retrieve the OpenAPI contract",
+        "responses": {
+          "200": {
+            "description": "Retrieve the OpenAPI contract"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads": {
+      "post": {
+        "summary": "Upload breakdown or workshop proof image",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Attachment created"
+          },
+          "400": {
+            "description": "Invalid file"
+          }
+        }
+      }
+    },
+    "/api/v1/user/auth/forgot-password": {
+      "post": {
+        "operationId": "post_user_auth_forgot_password",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Submit user auth forgot password",
+        "description": "Implements the POST route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user/auth/login": {
+      "post": {
+        "summary": "Login as Vehicle Owner",
+        "responses": {
+          "200": {
+            "description": "Authenticated with access + refresh tokens"
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        }
+      }
+    },
+    "/api/v1/user/auth/logout": {
+      "post": {
+        "operationId": "post_user_auth_logout",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Submit user auth logout",
+        "description": "Implements the POST route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user/auth/refresh": {
+      "post": {
+        "summary": "Rotate User refresh token",
+        "responses": {
+          "200": {
+            "description": "New token pair issued"
+          },
+          "401": {
+            "description": "Invalid refresh token"
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        }
+      }
+    },
+    "/api/v1/user/auth/register": {
+      "post": {
+        "summary": "Register Vehicle Owner account",
+        "responses": {
+          "201": {
+            "description": "User registered with access + refresh tokens"
+          }
+        }
+      }
+    },
+    "/api/v1/user/auth/reset-password": {
+      "post": {
+        "operationId": "post_user_auth_reset_password",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Submit user auth reset password",
+        "description": "Implements the POST route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user/feedback": {
+      "post": {
+        "operationId": "post_user_feedback",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Submit user feedback",
+        "description": "Implements the POST route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user/mechanics": {
+      "get": {
+        "operationId": "get_user_mechanics",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Read user mechanics",
+        "description": "Implements the GET route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/user/password": {
+      "put": {
+        "operationId": "put_user_password",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Update user password",
+        "description": "Implements the PUT route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user/payments": {
+      "get": {
+        "operationId": "get_user_payments",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Read user payments",
+        "description": "Implements the GET route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/user/payments/{id}/pay": {
+      "post": {
+        "summary": "Pay mechanic service invoice",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Payment completed"
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/user/profile": {
+      "get": {
+        "operationId": "get_user_profile",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Read user profile",
+        "description": "Implements the GET route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "put_user_profile",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Update user profile",
+        "description": "Implements the PUT route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/user/requests": {
+      "get": {
+        "operationId": "get_user_requests",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Read user requests",
+        "description": "Implements the GET route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/v1/user/requests/broadcast": {
+      "post": {
+        "summary": "Broadcast breakdown request to all nearby online mechanics",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Broadcast created and emitted via WebSockets"
+          }
+        }
+      }
+    },
+    "/api/v1/user/requests/direct": {
+      "post": {
+        "summary": "Send direct request to a selected mechanic",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Direct request sent"
+          }
+        }
+      }
+    },
+    "/api/v1/user/requests/{id}": {
+      "delete": {
+        "operationId": "delete_user_requests_id",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Delete user requests id",
+        "description": "Implements the DELETE route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/user/requests/{id}/messages": {
+      "get": {
+        "summary": "Get live chat history for a request",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Messages list"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Send real-time chat message",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Message sent"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/user/requests/{id}/rate": {
+      "post": {
+        "operationId": "post_user_requests_id_rate",
+        "tags": [
+          "Vehicle owner"
+        ],
+        "summary": "Submit user requests id rate",
+        "description": "Implements the POST route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "responses": {
+          "200": {
+            "description": "Successful response; payload is endpoint-specific."
+          },
+          "default": {
+            "description": "Error response with a message describing the failure."
+          },
+          "201": {
+            "description": "Created or accepted; controller-specific payload."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "System",
+      "description": "Health and API documentation."
+    },
+    {
+      "name": "Public",
+      "description": "Public lookup and upload operations."
+    },
+    {
+      "name": "Vehicle owner",
+      "description": "Vehicle-owner account and assistance workflows."
+    },
+    {
+      "name": "Mechanic",
+      "description": "Mechanic account and service workflows."
+    },
+    {
+      "name": "Administrator",
+      "description": "Administrative operations."
+    },
+    {
+      "name": "Realtime events",
+      "description": "Authenticated Server-Sent Events streams."
+    }
+  ]
+}
