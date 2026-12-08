@@ -14,8 +14,8 @@ A full-stack, real-time web application that connects stranded motorists with ve
 | :--- | :--- |
 | **University & Faculty** | Faculty of Computers & Information Systems — **Egyptian Chinese University (ECU)** |
 | **Course** | Software Engineering I (Phase 1 & Phase 2 Submission) |
-| **Supervision** | Dr. Heba Hamdy & Teaching Assistants |
-| **Documentation & Diagrams** | IEEE SRS ([Phase 1](docs/ORVBA_Phase1_SRS.docx) & [Phase 2](docs/ORVBA_Phase2_SRS.docx)) + 18 Draw.io Diagrams in `diagrams/` + [A1 Poster](docs/ORVBA_Project_Poster.pdf) |
+| **Supervision** | Dr. Heba Hamdy & TA/Mariam Nasr EL Deen |
+| **Documentation & Diagrams** | IEEE SRS ([Phase 1 v2.0](docs/ORVBA_Phase1_SRS.docx) & [Phase 2 v3.0](docs/ORVBA_Phase2_SRS.docx)) + 18 Draw.io Diagrams in `diagrams/` + [A1 Poster](docs/ORVBA_Project_Poster.pdf) |
 | **Project Tracking & Repo** | Atlassian Jira Cloud (`ORVBA` — 3 Sprints, `ORVBA-1..ORVBA-43`) · [GitHub Repo](https://github.com/AbdelrahmanMuhammed2006/Software-Project) |
 
 | Student Name | Student ID | Primary SE & Engineering Responsibilities |
@@ -56,7 +56,7 @@ A full-stack, real-time web application that connects stranded motorists with ve
 - `src/models/` — 11 Mongoose collections (`Admin`, `User`, `Mechanic`, `ServiceCategory`, `Request`, `Message`, `Attachment`, `Payment`, `Feedback`, `RefreshToken`, `JobLog`)
 - `src/controllers/`, `src/routes/`, `src/middleware/`, `src/services/` — Express MVC API (`/api/v1`)
 - `diagrams/phase1/` & `diagrams/phase2/` — 18 Draw.io (`.drawio`) UML & Architecture diagrams (including Bonus Communication & Object UMLs)
-- `docs/` — Phase 1 & Phase 2 IEEE SRS (`.docx`), A1 Project Poster (`.pdf` / `.png`), `WIREFRAMES.md`, and live UI captures in `docs/report_assets/`
+- `docs/` — Phase 1 (v2.0) & Phase 2 (v3.0) IEEE SRS (`.docx`), A1 Project Poster (`.pdf` / `.png`), `WIREFRAMES.md`, and 13 live UI & Jira Cloud captures in `docs/report_assets/`
 - `tests/` — Automated unit, config, security, OpenAPI, sample-dataset, GoF pattern, and DB integration test suites (`40` passing tests)
 
 ---
