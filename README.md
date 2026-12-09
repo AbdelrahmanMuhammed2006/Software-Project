@@ -15,7 +15,7 @@ A full-stack, real-time web application that connects stranded motorists with ve
 | **University & Faculty** | Faculty of Computers & Information Systems — **Egyptian Chinese University (ECU)** |
 | **Course** | Software Engineering I (Phase 1 & Phase 2 Submission) |
 | **Supervision** | Dr. Heba Hamdy & TA/Mariam Nasr EL Deen |
-| **Documentation & Diagrams** | Original IEEE SRS in `docs/` (`ORVBA_Phase1_SRS.docx`, `ORVBA_Phase2_SRS.docx`) + Audited Submission Package in [`final_submission/`](final_submission/ORVBA_Final_Submission_Checklist.md) + 18 Draw.io Diagrams in `diagrams/` |
+| **Documentation & Diagrams** | Audited IEEE SRS ([Phase 1](docs/ORVBA_Phase1_SRS.docx), [Phase 2](docs/ORVBA_Phase2_SRS.docx)), [A1 Poster](docs/ORVBA_Project_Poster.pdf), [Audit & QA Reports](docs/ORVBA_Final_Submission_Checklist.md) + 18 Draw.io Diagrams in `diagrams/` |
 | **Project Tracking & Repo** | Atlassian Jira Cloud (`ORVBA` — Sprint 1–3 backlog items `43/43 Done` prior to post-audit code hardening) · [GitHub Repo](https://github.com/AbdelrahmanMuhammed2006/Software-Project) |
 
 | Student Name | Student ID | Primary SE & Engineering Responsibilities |
@@ -56,8 +56,7 @@ A full-stack, real-time web application that connects stranded motorists with ve
 - `src/models/` — 11 Mongoose collections (`Admin`, `User`, `Mechanic`, `ServiceCategory`, `Request`, `Message`, `Attachment`, `Payment`, `Feedback`, `RefreshToken`, `JobLog`)
 - `src/controllers/`, `src/routes/`, `src/middleware/`, `src/services/` — Express MVC API (`/api/v1`)
 - `diagrams/phase1/` & `diagrams/phase2/` — 18 Draw.io (`.drawio`) UML & Architecture diagrams (including Bonus Communication & Object UMLs)
-- `docs/` — Original baseline Phase 1 & Phase 2 IEEE SRS (`.docx`), A1 Project Poster, `WIREFRAMES.md`, and 13 captures in `docs/report_assets/`
-- `final_submission/` — Audited final SRS copies, updated A1 Poster (`.pdf` / `.png`), Audit Report, File Change Log, Requirements Traceability, Test Execution Report, and Submission Checklist
+- `docs/` — Audited Phase 1 & Phase 2 IEEE SRS (`.docx`), A1 Project Poster (`.pdf`), 5 Audit & Verification Reports (`ORVBA_*.md`), and 13 UI & Jira Cloud captures in `docs/report_assets/`
 - `tests/` — Automated unit, config, security, hardening regression, OpenAPI, sample-dataset, design pattern, and DB integration test suites (`47` passing tests)
 
 ---

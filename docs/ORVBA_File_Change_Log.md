@@ -1,6 +1,6 @@
 # ORVBA — File Change Log
 
-All modified or newly created code, test, documentation, diagram, and submission files across Stages 1–9. Original baseline files in [`docs/`](file:///e:/software%20final%20project/docs) were preserved untouched per preservation rules.
+All modified or newly created code, test, documentation, diagram, and submission files across Stages 1–9. Old/duplicate documentation artifacts (`docs/ORVBA_Project_Poster.png`, `docs/WIREFRAMES.md`, and the temporary `final_submission/` staging copy) were consolidated cleanly into [`docs/`](file:///e:/software%20final%20project/docs).
 
 ## 1. Backend Source Files Modified
 
@@ -50,7 +50,7 @@ All modified or newly created code, test, documentation, diagram, and submission
 | [diagrams/phase2/P2_04_Package_Diagram.drawio](file:///e:/software%20final%20project/diagrams/phase2/P2_04_Package_Diagram.drawio) | Updated `src::services & patterns` (`GoF Strategy` vs `Delegation`) and `tests & docs` (`27` + `20` = `47` tests, `61` OpenAPI routes). |
 | [diagrams/phase2/P2_06_Class_Diagram_V3_Final_MVC_Patterns.drawio](file:///e:/software%20final%20project/diagrams/phase2/P2_06_Class_Diagram_V3_Final_MVC_Patterns.drawio) | Updated to **3 GoF Patterns (`Singleton`, `Observer`, `Strategy`) + Delegation-Based Design (`IOtpSender`)** and added `getAttachmentFile(req, res)` to `ChatPaymentController`. |
 | [README.md](file:///e:/software%20final%20project/README.md) | Synced pattern classification, route count (`61`), test count (`47/47`), private attachment endpoint, and honest `TC-41..TC-45` status. |
-| [final_submission/ORVBA_Phase1_SRS.docx](file:///e:/software%20final%20project/final_submission/ORVBA_Phase1_SRS.docx) | Audited copy reconciling `10` defined Business Rules (`BR-05..BR-09` reserved), `22` documented Use Cases (`UC-01..UC-21 + UC-14a`), `3 GoF + Delegation`, `/api/v1/attachments/:id/file`, `sortBy`, and `NFR-P1..P3` notes. |
-| [final_submission/ORVBA_Phase2_SRS.docx](file:///e:/software%20final%20project/final_submission/ORVBA_Phase2_SRS.docx) | Audited copy embedding rebuilt `P2_01`, `P2_03a`, `P2_04`, `P2_06` PNGs, `3 GoF + Delegation`, `61` routes, `47/47` automated test rows (`TC-01..40, TC-46..52`), honest `TC-41..45` re-verification status, and `B-14c` clarification. |
-| [final_submission/ORVBA_Project_Poster.pdf](file:///e:/software%20final%20project/final_submission/ORVBA_Project_Poster.pdf) & `.png` | Corrected A1 Poster reflecting `3 GoF + Delegation`, `61` routes, `47/47` automated tests, updated `P2_01`, and honest `TC-41..45` note. |
-| `final_submission/ORVBA_*.md` | Five final submission markdown reports (`Final_Audit_Report`, `File_Change_Log`, `Requirements_Traceability`, `Test_Execution_Report`, `Final_Submission_Checklist`). |
+| [docs/ORVBA_Phase1_SRS.docx](file:///e:/software%20final%20project/docs/ORVBA_Phase1_SRS.docx) | Final audited SRS reconciling `10` defined Business Rules (`BR-05..BR-09` reserved), `22` documented Use Cases (`UC-01..UC-21 + UC-14a`), `3 GoF + Delegation`, `/api/v1/attachments/:id/file`, `sortBy`, and `NFR-P1..P3` notes. |
+| [docs/ORVBA_Phase2_SRS.docx](file:///e:/software%20final%20project/docs/ORVBA_Phase2_SRS.docx) | Final audited SRS embedding rebuilt `P2_01`, `P2_03a`, `P2_04`, `P2_06` PNGs, `3 GoF + Delegation`, `61` routes, `47/47` automated test rows (`TC-01..40, TC-46..52`), honest `TC-41..45` re-verification status, and `B-14c` clarification. |
+| [docs/ORVBA_Project_Poster.pdf](file:///e:/software%20final%20project/docs/ORVBA_Project_Poster.pdf) | Final corrected A1 Poster PDF reflecting `3 GoF + Delegation`, `61` routes, `47/47` automated tests, updated `P2_01`, and honest `TC-41..45` note. |
+| `docs/ORVBA_*.md` | Five final audit & QA reports (`Final_Audit_Report`, `File_Change_Log`, `Requirements_Traceability`, `Test_Execution_Report`, `Final_Submission_Checklist`). |
