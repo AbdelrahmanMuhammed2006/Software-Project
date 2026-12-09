@@ -1,5 +1,6 @@
 const { Server } = require('socket.io');
 const { verifyToken } = require('../middleware/auth');
+const { isAllowedCorsOrigin, parseCorsOrigins } = require('../config/runtime');
 
 const PRIVATE_TOKEN = Symbol('RealtimeEventHubPrivate');
 
@@ -39,9 +40,7 @@ class SocketObserver extends IEventObserver {
         io.to(`mechanic:${target.id}`).emit(event, data);
         break;
       case 'mechanics':
-        if (!target.ids || target.ids.length === 0) {
-          io.to('role:mechanic').emit(event, data);
-        } else {
+        if (Array.isArray(target.ids) && target.ids.length > 0) {
           for (const id of target.ids) {
             io.to(`mechanic:${id}`).emit(event, data);
           }
@@ -85,10 +84,13 @@ class SseObserver extends IEventObserver {
   onEvent(target, event, data) {
     if (!target || target.kind === 'request_room') return;
 
-    const allowedMechanicSet =
-      target.kind === 'mechanics' && Array.isArray(target.ids) && target.ids.length > 0
-        ? new Set(target.ids)
-        : null;
+    let allowedMechanicSet = null;
+    if (target.kind === 'mechanics') {
+      if (!Array.isArray(target.ids) || target.ids.length === 0) {
+        return;
+      }
+      allowedMechanicSet = new Set(target.ids);
+    }
 
     for (const client of this.#clients) {
       if (target.kind === 'user' && client.role === 'user' && client.id === target.id) {
@@ -98,7 +100,7 @@ class SseObserver extends IEventObserver {
       } else if (target.kind === 'mechanic' && client.role === 'mechanic' && client.id === target.id) {
         SseObserver.writeSseFrame(client.res, event, data);
       } else if (target.kind === 'mechanics' && client.role === 'mechanic') {
-        if (!allowedMechanicSet || allowedMechanicSet.has(client.id)) {
+        if (allowedMechanicSet && allowedMechanicSet.has(client.id)) {
           SseObserver.writeSseFrame(client.res, event, data);
         }
       } else if (target.kind === 'all_mechanics' && client.role === 'mechanic') {
@@ -157,21 +159,50 @@ class RealtimeEventHub {
     }
   }
 
-  initSocketServer(httpServer, corsOrigins) {
+  initSocketServer(httpServer, corsOrigins = null, options = {}) {
+    const { verifySocketAccount = null, authorizeRequestJoin = null } = options || {};
+    let corsOriginPolicy;
+    if (Array.isArray(corsOrigins)) {
+      const allowlist = new Set(corsOrigins);
+      corsOriginPolicy = (origin, callback) => {
+        if (!origin || isAllowedCorsOrigin(origin, allowlist)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Origin not allowed by CORS policy'));
+      };
+    } else if (typeof corsOrigins === 'function') {
+      corsOriginPolicy = corsOrigins;
+    } else {
+      const allowlist = new Set(parseCorsOrigins(process.env.CORS_ORIGINS));
+      corsOriginPolicy = (origin, callback) => {
+        if (!origin || isAllowedCorsOrigin(origin, allowlist)) {
+          return callback(null, true);
+        }
+        return callback(new Error('Origin not allowed by CORS policy'));
+      };
+    }
+
     this.#io = new Server(httpServer, {
       cors: {
-        origin: corsOrigins || '*',
-        methods: ['GET', 'POST']
+        origin: corsOriginPolicy,
+        methods: ['GET', 'POST'],
+        credentials: true
       }
     });
 
-    this.#io.use((socket, next) => {
+    this.#io.use(async (socket, next) => {
       const token = socket.handshake.auth && socket.handshake.auth.token;
       if (!token) {
         return next(new Error('Authentication token required'));
       }
       try {
         const decoded = verifyToken(token);
+        if (typeof verifySocketAccount === 'function') {
+          const accountCheck = await verifySocketAccount(decoded);
+          if (!accountCheck || !accountCheck.ok) {
+            return next(new Error((accountCheck && accountCheck.message) || 'Account access denied'));
+          }
+        }
         socket.auth = decoded;
         return next();
       } catch (_err) {
@@ -184,20 +215,73 @@ class RealtimeEventHub {
       socket.join(`role:${role}`);
       socket.join(`${role}:${id}`);
 
-      socket.on('request:join', (requestId) => {
-        if (requestId) {
-          socket.join(`request:${String(requestId)}`);
+      socket.on('request:join', async (requestId, ack) => {
+        const respond = (payload) => {
+          if (typeof ack === 'function') {
+            ack(payload);
+          }
+        };
+
+        if (!requestId || typeof requestId !== 'string' || !String(requestId).trim()) {
+          const errPayload = { ok: false, status: 400, requestId: requestId || null, message: 'Invalid request ID.' };
+          socket.emit('request:join_error', errPayload);
+          return respond(errPayload);
+        }
+
+        const normalizedId = String(requestId).trim();
+        if (typeof authorizeRequestJoin !== 'function') {
+          const errPayload = { ok: false, status: 403, requestId: normalizedId, message: 'Request room authorization is unavailable.' };
+          socket.emit('request:join_error', errPayload);
+          return respond(errPayload);
+        }
+
+        try {
+          const check = await authorizeRequestJoin(normalizedId, socket.auth);
+          if (!check || !check.allowed) {
+            const errPayload = {
+              ok: false,
+              status: (check && check.status) || 403,
+              requestId: normalizedId,
+              message: (check && check.message) || 'You are not authorized for this request.'
+            };
+            socket.emit('request:join_error', errPayload);
+            return respond(errPayload);
+          }
+
+          socket.join(`request:${normalizedId}`);
+          const okPayload = { ok: true, status: 200, requestId: normalizedId };
+          socket.emit('request:joined', okPayload);
+          return respond(okPayload);
+        } catch (_err) {
+          const errPayload = { ok: false, status: 500, requestId: normalizedId, message: 'Failed to join request room.' };
+          socket.emit('request:join_error', errPayload);
+          return respond(errPayload);
         }
       });
 
       socket.on('request:leave', (requestId) => {
         if (requestId) {
-          socket.leave(`request:${String(requestId)}`);
+          socket.leave(`request:${String(requestId).trim()}`);
         }
       });
     });
 
     return this.#io;
+  }
+
+  disconnectAccount(role, id) {
+    const accountId = String(id);
+    if (this.#io) {
+      this.#io.in(`${role}:${accountId}`).disconnectSockets(true);
+    }
+    for (const client of [...this.#clients]) {
+      if (client.role === role && client.id === accountId) {
+        try {
+          client.res.end();
+        } catch (_err) {}
+        this.#clients.delete(client);
+      }
+    }
   }
 
   addClient(role, id, req, res) {
@@ -243,10 +327,13 @@ class RealtimeEventHub {
   }
 
   emitToMechanics(mechanicIds, event, data) {
-    const ids =
-      Array.isArray(mechanicIds) && mechanicIds.length > 0
-        ? mechanicIds.map((id) => String(id))
-        : null;
+    if (!Array.isArray(mechanicIds) || mechanicIds.length === 0) {
+      return;
+    }
+    const ids = [...new Set(mechanicIds.map((id) => String(id).trim()).filter(Boolean))];
+    if (ids.length === 0) {
+      return;
+    }
     this.notify({ kind: 'mechanics', ids }, event, data);
   }
 

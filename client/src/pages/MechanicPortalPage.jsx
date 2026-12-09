@@ -5,6 +5,7 @@ import ProtectedPortalGuard from '../components/ProtectedPortalGuard';
 import { StatusBadge, UrgencyBadge } from '../components/StatusBadge';
 import PaginationBar from '../components/PaginationBar';
 import ChatModal from '../components/ChatModal';
+import AttachmentModal from '../components/AttachmentModal';
 import PasswordField from '../components/PasswordField';
 import { useRoleSession, createRoleSocket } from '../context/RoleSessionContext';
 
@@ -21,6 +22,7 @@ export default function MechanicPortalPage() {
   const [jobsStatusFilter, setJobsStatusFilter] = useState('');
 
   const [chatRequest, setChatRequest] = useState(null);
+  const [previewAttachment, setPreviewAttachment] = useState(null);
   const [invoiceTarget, setInvoiceTarget] = useState(null);
   const [invoiceAmount, setInvoiceAmount] = useState('50');
   const [invoiceNotes, setInvoiceNotes] = useState('');
@@ -386,9 +388,13 @@ export default function MechanicPortalPage() {
                               <div className="small text-muted mb-1">{b.location}</div>
                               {b.vehicleInfo && <div className="small text-muted mb-1">{b.vehicleInfo}</div>}
                               {b.attachments && b.attachments.length > 0 && (
-                                <a href={b.attachments[0].url} target="_blank" rel="noreferrer" className="small mb-2">
+                                <button
+                                  type="button"
+                                  className="btn btn-link btn-sm p-0 text-start mb-2"
+                                  onClick={() => setPreviewAttachment(b.attachments[0])}
+                                >
                                   View breakdown photo
-                                </a>
+                                </button>
                               )}
                               <div className="d-flex gap-2 mt-auto pt-2">
                                 <button
@@ -476,6 +482,15 @@ export default function MechanicPortalPage() {
                                   </div>
                                   <div className="small text-muted">{j.location}</div>
                                   {j.vehicleInfo && <div className="small text-muted">{j.vehicleInfo}</div>}
+                                  {j.attachments && j.attachments.length > 0 && (
+                                    <button
+                                      type="button"
+                                      className="btn btn-link btn-sm p-0 text-start"
+                                      onClick={() => setPreviewAttachment(j.attachments[0])}
+                                    >
+                                      View photo
+                                    </button>
+                                  )}
                                   {j.payment && (
                                     <div className="small mt-1">
                                       <span className={`badge ${j.payment.status === 'Paid' ? 'bg-success' : 'bg-secondary'}`}>
@@ -808,6 +823,14 @@ export default function MechanicPortalPage() {
               token={session.token}
               apiCall={apiCall}
               onClose={() => setChatRequest(null)}
+            />
+          )}
+
+          {previewAttachment && (
+            <AttachmentModal
+              attachment={previewAttachment}
+              token={session.token}
+              onClose={() => setPreviewAttachment(null)}
             />
           )}
         </ProtectedPortalGuard>

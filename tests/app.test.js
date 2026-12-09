@@ -283,15 +283,23 @@ describe('ORVBA Capstone Full-Stack Test Suite (20 Tests)', {
     });
     assert.equal(upRes.status, 201);
     const upData = await upRes.json();
-    assert.ok(upData.attachment.url.startsWith('/uploads/'));
+    assert.ok(upData.attachment.url.startsWith('/api/v1/attachments/'));
     state.attachmentId = upData.attachment.id;
 
-    const serveRes = await fetch(`${baseUrl}${upData.attachment.url}`);
+    const unauthServe = await fetch(`${baseUrl}${upData.attachment.url}`);
+    assert.equal(unauthServe.status, 401);
+
+    const serveRes = await fetch(`${baseUrl}${upData.attachment.url}`, {
+      headers: { Authorization: `Bearer ${state.userToken}` }
+    });
     assert.equal(serveRes.status, 200);
 
-    const diskPath = path.join(__dirname, '..', upData.attachment.url.replace(/^\//, ''));
-    if (fs.existsSync(diskPath)) {
-      fs.unlinkSync(diskPath);
+    const attDoc = await Attachment.findById(state.attachmentId).lean();
+    if (attDoc) {
+      const diskPath = path.join(__dirname, '..', 'uploads', attDoc.filename);
+      if (fs.existsSync(diskPath)) {
+        fs.unlinkSync(diskPath);
+      }
     }
 
     const formBad = new FormData();

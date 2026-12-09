@@ -73,7 +73,7 @@
         <mxCell id="s_mw_h" value="&lt;b&gt;Security &amp;amp; Ingestion Pipeline (Middleware)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#065F46;strokeColor=#047857;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
           <mxGeometry x="565" y="230" width="500" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="s_mw_b" value="- Helmet Headers, Exact CORS Allowlist, express-rate-limit&lt;br&gt;- sanitizeInput (NoSQL Operator Stripping), JSON Body Limit&lt;br&gt;- JWT &amp;amp; RBAC Guard (requireUser / requireMechanic / requireAdmin)&lt;br&gt;- Multer Image Upload Filter (5MB, JPEG/PNG/WEBP/GIF)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+        <mxCell id="s_mw_b" value="- Helmet Headers, Exact CORS Allowlist, express-rate-limit&lt;br&gt;- sanitizeInput (NoSQL Operator Stripping), JSON Body Limit&lt;br&gt;- JWT &amp;amp; DB-Backed RBAC Guard (requireUser / Mechanic / Admin)&lt;br&gt;- Multer + Magic-Byte File Filter (5MB, JPEG/PNG/WEBP/GIF)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
           <mxGeometry x="565" y="262" width="500" height="101" as="geometry" />
         </mxCell>
         <mxCell id="s_ctrl" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#15803D;strokeWidth=1.8;">
@@ -82,7 +82,7 @@
         <mxCell id="s_ctrl_h" value="&lt;b&gt;Versioned REST Routes &amp;amp; Controllers (/api/v1)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#166534;strokeColor=#15803D;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
           <mxGeometry x="565" y="390" width="500" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="s_ctrl_b" value="- publicRoutes: /categories, /uploads, /health, /docs&lt;br&gt;- UserController: auth, search, broadcast, direct, cancel, rate, feedback&lt;br&gt;- MechanicController: auth, availability, claim, dismiss, status&lt;br&gt;- AdminController: overview, vet, categories, audit, jobs&lt;br&gt;- ChatPaymentController: messages, invoices, payment state" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+        <mxCell id="s_ctrl_b" value="- publicRoutes: /categories, /attachments/:id/file, /health, /docs&lt;br&gt;- UserController: auth, search, broadcast, direct, cancel, rate, feedback&lt;br&gt;- MechanicController: auth, availability, claim, dismiss, status&lt;br&gt;- AdminController: overview, vet, categories, audit, jobs&lt;br&gt;- ChatPaymentController: messages, attachments, invoices, payment" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
           <mxGeometry x="565" y="422" width="500" height="151" as="geometry" />
         </mxCell>
         <mxCell id="s_pat" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6D28D9;strokeWidth=1.8;">
@@ -91,7 +91,7 @@
         <mxCell id="s_pat_h" value="&lt;b&gt;Domain Services &amp;amp; Design Patterns&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5B21B6;strokeColor=#6D28D9;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
           <mxGeometry x="565" y="605" width="500" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="s_pat_b" value="- DatabaseManager [Singleton]: Single shared Mongoose connection&lt;br&gt;- RealtimeEventHub [Singleton + Observer]: Socket.IO &amp;amp; SSE Pub-Sub&lt;br&gt;- DispatchMatcher [Strategy / Delegation]: Geo Haversine vs Text Overlap&lt;br&gt;- OtpDeliveryService [Delegation]: SMTP Mailer vs Dev OTP Preview&lt;br&gt;- JobQueue Worker: Stale Broadcast Auto-Expiry &amp;amp; Analytics Snapshots" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+        <mxCell id="s_pat_b" value="- DatabaseManager [GoF Singleton]: Single shared Mongoose connection&lt;br&gt;- RealtimeEventHub [GoF Singleton + Observer]: Room-guarded WS &amp;amp; SSE&lt;br&gt;- DispatchMatcher [GoF Strategy]: Geo Haversine vs Text Overlap&lt;br&gt;- OtpDeliveryService [Delegation]: SMTP Mailer vs Dev OTP Preview&lt;br&gt;- JobQueue Worker: Stale Broadcast Auto-Expiry &amp;amp; Analytics Snapshots" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
           <mxGeometry x="565" y="637" width="500" height="181" as="geometry" />
         </mxCell>
         <mxCell id="s_err" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;">
@@ -121,10 +121,10 @@
         <mxCell id="d_disk" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;strokeWidth=1.8;">
           <mxGeometry x="1170" y="515" width="380" height="145" as="geometry" />
         </mxCell>
-        <mxCell id="d_disk_h" value="&lt;b&gt;Media File Storage (/uploads)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#475569;strokeColor=#475569;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
+        <mxCell id="d_disk_h" value="&lt;b&gt;Authorized Media Storage (uploads/)&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#475569;strokeColor=#475569;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
           <mxGeometry x="1170" y="515" width="380" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="d_disk_b" value="- Local Ephemeral Disk Storage via Multer&lt;br&gt;- Static Express Serving (/uploads/&amp;lt;uuid&amp;gt;.ext)&lt;br&gt;- Metadata persisted in Attachment Collection" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+        <mxCell id="d_disk_b" value="- Disk Storage via Multer + Magic-Byte Check&lt;br&gt;- Private Streaming (/api/v1/attachments/:id/file)&lt;br&gt;- Participant-Guarded (No Public Static /uploads)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
           <mxGeometry x="1170" y="547" width="380" height="111" as="geometry" />
         </mxCell>
         <mxCell id="d_deploy" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1E40AF;strokeWidth=1.8;">
@@ -133,7 +133,7 @@
         <mxCell id="d_deploy_h" value="&lt;b&gt;Deployment &amp;amp; CI/CD Pipeline&lt;/b&gt;" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E40AF;strokeColor=#1E40AF;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=12;fontColor=#FFFFFF;">
           <mxGeometry x="1170" y="695" width="380" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="d_deploy_b" value="- Docker Container Build + Render HTTPS Service&lt;br&gt;- GitHub Actions CI/CD Automated Verification&lt;br&gt;- Node Native Test Runner + Supertest (40 Tests)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
+        <mxCell id="d_deploy_b" value="- Docker Container Build + Render HTTPS Service&lt;br&gt;- GitHub Actions CI/CD Automated Verification&lt;br&gt;- Node Native Test Runner + Supertest (47 Tests)" vertex="1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fontSize=11;fontColor=#1E293B;strokeColor=none;fillColor=none;">
           <mxGeometry x="1170" y="727" width="380" height="121" as="geometry" />
         </mxCell>
         <mxCell id="d_smtp" value="" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF2F2;strokeColor=#B91C1C;strokeWidth=1.8;">

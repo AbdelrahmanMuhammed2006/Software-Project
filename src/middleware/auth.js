@@ -48,15 +48,47 @@ async function issueAuthTokens(subjectId, role, name) {
 async function resolveSubjectName(subjectId, role) {
   if (role === 'user') {
     const u = await User.findById(subjectId).select('name').lean();
-    return u ? u.name : 'Driver';
+    return u ? u.name : null;
   }
   if (role === 'mechanic') {
     const m = await Mechanic.findById(subjectId).select('name status').lean();
     if (!m || m.status !== 'Allowed') return null;
     return m.name;
   }
-  const a = await Admin.findById(subjectId).select('name').lean();
-  return a ? a.name : 'Administrator';
+  if (role === 'admin') {
+    const a = await Admin.findById(subjectId).select('name').lean();
+    return a ? a.name : null;
+  }
+  return null;
+}
+
+/**
+ * Verifies against MongoDB that the authenticated account still exists and is active.
+ * Rejects mechanics whose status changed to Pending or Blocked even before token expiry.
+ */
+async function verifyAccountStatus(decoded) {
+  if (!decoded || !decoded.id || !decoded.role) {
+    return { ok: false, status: 401, message: 'Invalid session credentials.' };
+  }
+  if (decoded.role === 'user') {
+    const user = await User.findById(decoded.id).select('_id').lean();
+    if (!user) return { ok: false, status: 401, message: 'Account no longer exists.' };
+    return { ok: true };
+  }
+  if (decoded.role === 'mechanic') {
+    const mech = await Mechanic.findById(decoded.id).select('status').lean();
+    if (!mech) return { ok: false, status: 401, message: 'Mechanic account not found.' };
+    if (mech.status !== 'Allowed') {
+      return { ok: false, status: 403, message: 'Mechanic account is not approved for active access.' };
+    }
+    return { ok: true };
+  }
+  if (decoded.role === 'admin') {
+    const admin = await Admin.findById(decoded.id).select('_id').lean();
+    if (!admin) return { ok: false, status: 401, message: 'Administrator account not found.' };
+    return { ok: true };
+  }
+  return { ok: false, status: 403, message: 'Unsupported role.' };
 }
 
 async function rotateRefreshToken(rawRefresh, expectedRole) {
@@ -121,20 +153,29 @@ function extractToken(req) {
 
 function createRoleAuth(allowedRoles) {
   const roles = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles];
-  return (req, res, next) => {
+  return async (req, res, next) => {
     const token = extractToken(req);
     if (!token) {
       return res.status(401).json({ message: 'Authentication required' });
     }
+    let decoded;
     try {
-      const decoded = verifyToken(token);
-      if (!decoded || !roles.includes(decoded.role)) {
-        return res.status(403).json({ message: 'Access denied for this role' });
-      }
-      req.auth = decoded;
-      next();
+      decoded = verifyToken(token);
     } catch (err) {
       return res.status(401).json({ message: 'Invalid or expired session token' });
+    }
+    if (!decoded || !roles.includes(decoded.role)) {
+      return res.status(403).json({ message: 'Access denied for this role' });
+    }
+    try {
+      const accountCheck = await verifyAccountStatus(decoded);
+      if (!accountCheck.ok) {
+        return res.status(accountCheck.status).json({ message: accountCheck.message });
+      }
+      req.auth = decoded;
+      return next();
+    } catch (err) {
+      return res.status(500).json({ message: 'Session verification failed.' });
     }
   };
 }
@@ -142,11 +183,13 @@ function createRoleAuth(allowedRoles) {
 module.exports = {
   signToken,
   verifyToken,
+  verifyAccountStatus,
   issueAuthTokens,
   rotateRefreshToken,
   revokeRefreshToken,
   requireUser: createRoleAuth('user'),
   requireMechanic: createRoleAuth('mechanic'),
   requireAdmin: createRoleAuth('admin'),
-  requireUserOrMechanic: createRoleAuth(['user', 'mechanic'])
+  requireUserOrMechanic: createRoleAuth(['user', 'mechanic']),
+  requireAnyRole: createRoleAuth(['user', 'mechanic', 'admin'])
 };

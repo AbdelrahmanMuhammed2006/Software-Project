@@ -209,6 +209,9 @@ async function toggleAvailability(req, res) {
   try {
     const mechanic = await Mechanic.findById(req.auth.id).populate('categories', 'name slug');
     if (!mechanic) return res.status(404).json({ message: 'Mechanic not found.' });
+    if (mechanic.status !== 'Allowed') {
+      return res.status(403).json({ message: 'Only approved mechanics can toggle availability.' });
+    }
 
     const nextValue =
       typeof req.body.isAvailable === 'boolean' ? req.body.isAvailable : !mechanic.isAvailable;
@@ -242,13 +245,15 @@ async function getBroadcastFeed(req, res) {
       return res.json({ broadcasts: [], isAvailable: false });
     }
 
+    const now = new Date();
     const openRequests = await Request.find({
       requestType: 'broadcast',
       status: 'Pending',
       mechanicId: null,
+      expiresAt: { $gt: now },
       declinedBy: { $ne: mechanic._id }
     })
-      .populate('userId', 'name phone vehicleInfo')
+      .populate('userId', 'name vehicleInfo')
       .populate('categoryId', 'name')
       .populate('attachments', 'url originalName')
       .sort({ createdAt: -1 })
@@ -256,12 +261,16 @@ async function getBroadcastFeed(req, res) {
 
     const mechIdStr = String(mechanic._id);
     const mechHasCoords = hasValidCoords(mechanic.coordinates);
+    const mechCategorySet = new Set(
+      Array.isArray(mechanic.categories) ? mechanic.categories.map(String) : []
+    );
 
     const visible = [];
     for (const r of openRequests) {
       const targetIds = Array.isArray(r.targetMechanicIds) ? r.targetMechanicIds.map(String) : [];
+      const reqHasCoords = hasValidCoords(r.coordinates);
       let distanceKm = null;
-      if (mechHasCoords && hasValidCoords(r.coordinates)) {
+      if (mechHasCoords && reqHasCoords) {
         distanceKm = haversineKm(
           mechanic.coordinates.lat,
           mechanic.coordinates.lng,
@@ -271,11 +280,14 @@ async function getBroadcastFeed(req, res) {
       }
 
       const explicitlyTargeted = targetIds.includes(mechIdStr);
-      const noTargetsRecorded = targetIds.length === 0;
+      const reqCatId = r.categoryId ? String(r.categoryId._id || r.categoryId) : null;
+      const categoryCompatible = !reqCatId || mechCategorySet.has(reqCatId);
       const withinRadius = distanceKm !== null && distanceKm <= (r.radiusKm || 25);
       const textMatched = locationsOverlap(r.location, mechanic.location);
+      const geoMatched =
+        mechHasCoords && reqHasCoords ? withinRadius : textMatched;
 
-      if (explicitlyTargeted || noTargetsRecorded || withinRadius || textMatched) {
+      if (explicitlyTargeted || (categoryCompatible && geoMatched)) {
         visible.push({
           id: String(r._id),
           requestType: r.requestType,
@@ -289,7 +301,6 @@ async function getBroadcastFeed(req, res) {
             ? r.attachments.map((a) => ({ id: String(a._id), url: a.url, originalName: a.originalName }))
             : [],
           customerName: r.userId ? r.userId.name : 'Vehicle Owner',
-          customerPhone: r.userId ? r.userId.phone : '',
           createdAt: r.createdAt
         });
       }
@@ -312,19 +323,25 @@ async function acceptBroadcastRequest(req, res) {
     if (!mechanic || mechanic.status !== 'Allowed') {
       return res.status(403).json({ message: 'Only approved mechanics can accept requests.' });
     }
+    if (!mechanic.isAvailable) {
+      return res.status(403).json({ message: 'Switch to Online before accepting broadcast requests.' });
+    }
 
+    const now = new Date();
     const claimed = await Request.findOneAndUpdate(
       {
         _id: id,
         requestType: 'broadcast',
         status: 'Pending',
-        mechanicId: null
+        mechanicId: null,
+        expiresAt: { $gt: now },
+        declinedBy: { $ne: mechanic._id }
       },
       {
         $set: {
           mechanicId: mechanic._id,
           status: 'Accepted',
-          acceptedAt: new Date()
+          acceptedAt: now
         }
       },
       { new: true }
@@ -336,11 +353,15 @@ async function acceptBroadcastRequest(req, res) {
       });
     }
 
-    realtime.emitToAllMechanics('broadcast:removed', {
-      requestId: String(claimed._id),
-      claimedByMechanicId: String(mechanic._id),
-      reason: 'accepted'
-    });
+    const peerTargets = Array.isArray(claimed.targetMechanicIds)
+      ? claimed.targetMechanicIds.filter((tid) => String(tid) !== String(mechanic._id))
+      : [];
+    if (peerTargets.length > 0) {
+      realtime.emitToMechanics(peerTargets, 'broadcast:removed', {
+        requestId: String(claimed._id),
+        reason: 'accepted'
+      });
+    }
     realtime.emitToUser(claimed.userId._id || claimed.userId, 'request:updated', {
       requestId: String(claimed._id),
       status: 'Accepted',

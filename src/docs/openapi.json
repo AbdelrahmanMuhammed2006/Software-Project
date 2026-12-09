@@ -1189,6 +1189,44 @@
         }
       }
     },
+    "/api/v1/attachments/{id}/file": {
+      "get": {
+        "operationId": "get_attachment_file",
+        "tags": [
+          "Public"
+        ],
+        "summary": "Download or preview an authorized diagnostic attachment image",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized binary image stream"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Forbidden for non-participants"
+          },
+          "404": {
+            "description": "Attachment not found"
+          }
+        }
+      }
+    },
     "/api/v1/uploads": {
       "post": {
         "summary": "Upload breakdown or workshop proof image",
@@ -1382,7 +1420,39 @@
           "Vehicle owner"
         ],
         "summary": "Read user mechanics",
-        "description": "Implements the GET route registered in src/routes/userRoutes.js. See the corresponding controller for field-level validation and response payload details.",
+        "description": "Implements the GET route registered in src/routes/userRoutes.js with canonical sortBy query parameter (rating, jobs, distance).",
+        "parameters": [
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "rating",
+                "jobs",
+                "distance"
+              ],
+              "default": "rating"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful response; payload is endpoint-specific."

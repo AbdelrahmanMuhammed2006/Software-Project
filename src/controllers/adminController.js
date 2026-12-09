@@ -19,7 +19,8 @@ const {
   sanitizeUser,
   sanitizeMechanic,
   updateAccountPassword,
-  parsePagination
+  parsePagination,
+  escapeRegex
 } = require('../services/helpers');
 
 async function login(req, res) {
@@ -164,10 +165,11 @@ async function getMechanics(req, res) {
     }
     const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
     if (search) {
+      const safeSearch = escapeRegex(search);
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { location: { $regex: search, $options: 'i' } }
+        { name: { $regex: safeSearch, $options: 'i' } },
+        { email: { $regex: safeSearch, $options: 'i' } },
+        { location: { $regex: safeSearch, $options: 'i' } }
       ];
     }
 
@@ -210,6 +212,9 @@ async function updateMechanicStatus(req, res) {
     }
 
     realtime.emitToMechanic(updated._id, 'mechanic:status_changed', { status });
+    if (status !== 'Allowed') {
+      realtime.disconnectAccount('mechanic', updated._id);
+    }
     realtime.emitToAllUsers('user:mechanics_updated', { mechanicId: String(updated._id), status });
     realtime.emitToAdmins('admin:refresh', { type: 'mechanic_status_updated' });
 
@@ -226,13 +231,14 @@ async function getUsers(req, res) {
   try {
     const { page, limit, skip } = parsePagination(req.query, 10, 50);
     const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
-    const filter = search
+    const safeSearch = search ? escapeRegex(search) : '';
+    const filter = safeSearch
       ? {
           $or: [
-            { name: { $regex: search, $options: 'i' } },
-            { email: { $regex: search, $options: 'i' } },
-            { phone: { $regex: search, $options: 'i' } },
-            { vehicleInfo: { $regex: search, $options: 'i' } }
+            { name: { $regex: safeSearch, $options: 'i' } },
+            { email: { $regex: safeSearch, $options: 'i' } },
+            { phone: { $regex: safeSearch, $options: 'i' } },
+            { vehicleInfo: { $regex: safeSearch, $options: 'i' } }
           ]
         }
       : {};

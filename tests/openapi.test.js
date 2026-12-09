@@ -31,7 +31,7 @@ function getRegisteredRoutes() {
 
 test('OpenAPI documents every versioned Express route registration', () => {
   const routes = getRegisteredRoutes();
-  assert.equal(routes.length, 60);
+  assert.equal(routes.length, 61);
   for (const { method, path: routePath } of routes) {
     const operation = spec.paths[routePath]?.[method];
     assert.ok(operation, `Missing OpenAPI operation: ${method.toUpperCase()} ${routePath}`);

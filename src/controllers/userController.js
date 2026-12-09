@@ -3,6 +3,8 @@ const mongoose = require('mongoose');
 const User = require('../models/User');
 const Mechanic = require('../models/Mechanic');
 const Request = require('../models/Request');
+const Attachment = require('../models/Attachment');
+const ServiceCategory = require('../models/ServiceCategory');
 const Payment = require('../models/Payment');
 const Feedback = require('../models/Feedback');
 const {
@@ -188,7 +190,11 @@ async function getAvailableMechanics(req, res) {
       req.query.categoryId && mongoose.Types.ObjectId.isValid(req.query.categoryId)
         ? req.query.categoryId
         : null;
-    const sortBy = typeof req.query.sort === 'string' ? req.query.sort : 'rating';
+    const rawSort = req.query.sortBy !== undefined ? req.query.sortBy : req.query.sort;
+    const sortBy = typeof rawSort === 'string' && rawSort.trim() ? rawSort.trim() : 'rating';
+    if (!['rating', 'jobs', 'distance'].includes(sortBy)) {
+      return res.status(400).json({ message: 'Invalid sortBy parameter. Use rating, jobs, or distance.' });
+    }
     const { page, limit, skip } = parsePagination(req.query, 12, 50);
 
     const lat = req.query.lat !== undefined && req.query.lat !== '' ? Number(req.query.lat) : null;
@@ -223,13 +229,13 @@ async function getAvailableMechanics(req, res) {
       });
 
     filtered.sort((a, b) => {
-      if (sortBy === 'jobs') return b.completedJobs - a.completedJobs;
-      if (sortBy === 'distance' || userCoords) {
-        if (sortBy === 'distance') {
-          if (a.distanceKm !== null && b.distanceKm !== null) return a.distanceKm - b.distanceKm;
-          if (a.distanceKm !== null) return -1;
-          if (b.distanceKm !== null) return 1;
-        }
+      if (sortBy === 'jobs') {
+        return b.completedJobs - a.completedJobs || b.averageRating - a.averageRating;
+      }
+      if (sortBy === 'distance') {
+        if (a.distanceKm !== null && b.distanceKm !== null) return a.distanceKm - b.distanceKm;
+        if (a.distanceKm !== null) return -1;
+        if (b.distanceKm !== null) return 1;
       }
       return b.averageRating - a.averageRating || b.completedJobs - a.completedJobs;
     });
@@ -244,6 +250,37 @@ async function getAvailableMechanics(req, res) {
   } catch (err) {
     return res.status(500).json({ message: 'Failed to load mechanics.' });
   }
+}
+
+async function resolveOwnedAttachments(rawAttachmentIds, userId) {
+  if (rawAttachmentIds === undefined || rawAttachmentIds === null) {
+    return { attachmentIds: [] };
+  }
+  if (!Array.isArray(rawAttachmentIds)) {
+    return { errorStatus: 400, errorMessage: 'attachmentIds must be an array.' };
+  }
+  if (rawAttachmentIds.length === 0) {
+    return { attachmentIds: [] };
+  }
+  const uniqueIds = [...new Set(rawAttachmentIds.map((id) => String(id).trim()).filter(Boolean))];
+  if (uniqueIds.some((id) => !mongoose.Types.ObjectId.isValid(id))) {
+    return { errorStatus: 400, errorMessage: 'One or more attachment IDs are invalid.' };
+  }
+  const owned = await Attachment.find({
+    _id: { $in: uniqueIds },
+    uploadedById: userId,
+    uploadedByRole: 'user',
+    requestId: null
+  })
+    .select('_id')
+    .lean();
+  if (owned.length !== uniqueIds.length) {
+    return {
+      errorStatus: 403,
+      errorMessage: 'Attachments must belong to you and not already be attached to another request.'
+    };
+  }
+  return { attachmentIds: owned.map((a) => a._id) };
 }
 
 async function createBroadcastRequest(req, res) {
@@ -263,17 +300,34 @@ async function createBroadcastRequest(req, res) {
       return res.status(400).json({ message: 'Location and issue description are required.' });
     }
 
+    let validCatId = null;
+    if (categoryId) {
+      if (!mongoose.Types.ObjectId.isValid(categoryId)) {
+        return res.status(400).json({ message: 'Invalid service category ID.' });
+      }
+      const cat = await ServiceCategory.findOne({ _id: categoryId, isActive: true }).select('_id').lean();
+      if (!cat) {
+        return res.status(404).json({ message: 'Selected service category was not found.' });
+      }
+      validCatId = cat._id;
+    }
+
+    const attCheck = await resolveOwnedAttachments(attachmentIds, req.auth.id);
+    if (attCheck.errorStatus) {
+      return res.status(attCheck.errorStatus).json({ message: attCheck.errorMessage });
+    }
+    const validAttachments = attCheck.attachmentIds;
+
     const parsedCoords = parseCoordinates(coordinates);
     const radius = Number(radiusKm) > 0 ? Number(radiusKm) : 25;
-    const validCatId = categoryId && mongoose.Types.ObjectId.isValid(categoryId) ? categoryId : null;
-    const validAttachments = Array.isArray(attachmentIds)
-      ? attachmentIds.filter((id) => mongoose.Types.ObjectId.isValid(id))
-      : [];
 
     const onlineFilter = { status: 'Allowed', isAvailable: true };
+    if (validCatId) {
+      onlineFilter.categories = validCatId;
+    }
     const onlineMechanics = await Mechanic.find(onlineFilter).lean();
     const { scope, matches } = matchNearbyMechanics(onlineMechanics, location.trim(), parsedCoords, radius);
-    const targetIds = matches.map((item) => item.mechanic._id);
+    const targetIds = [...new Set(matches.map((item) => String(item.mechanic._id)))];
 
     const request = await Request.create({
       requestType: 'broadcast',
@@ -292,6 +346,13 @@ async function createBroadcastRequest(req, res) {
       status: 'Pending'
     });
 
+    if (validAttachments.length > 0) {
+      await Attachment.updateMany(
+        { _id: { $in: validAttachments } },
+        { $set: { requestId: request._id } }
+      );
+    }
+
     const user = await User.findById(req.auth.id).lean();
     const payload = {
       requestId: String(request._id),
@@ -302,14 +363,16 @@ async function createBroadcastRequest(req, res) {
       userName: user ? user.name : 'Vehicle Owner'
     };
 
-    realtime.emitToMechanics(targetIds, 'broadcast:new', payload);
+    if (targetIds.length > 0) {
+      realtime.emitToMechanics(targetIds, 'broadcast:new', payload);
+    }
     realtime.emitToAdmins('admin:refresh', { type: 'broadcast_created', requestId: String(request._id) });
 
     return res.status(201).json({
       message:
         targetIds.length > 0
           ? `Broadcast sent to ${targetIds.length} nearby online mechanic(s). First to accept will handle your request.`
-          : 'Broadcast created. Nearby mechanics will see it as soon as they come online.',
+          : 'Broadcast created. No nearby eligible mechanics matched right now.',
       notifiedCount: targetIds.length,
       matchedScope: scope,
       request
@@ -339,6 +402,24 @@ async function createDirectRequest(req, res) {
       return res.status(400).json({ message: 'Location and issue description are required.' });
     }
 
+    let validCatId = null;
+    if (categoryId) {
+      if (!mongoose.Types.ObjectId.isValid(categoryId)) {
+        return res.status(400).json({ message: 'Invalid service category ID.' });
+      }
+      const cat = await ServiceCategory.findOne({ _id: categoryId, isActive: true }).select('_id').lean();
+      if (!cat) {
+        return res.status(404).json({ message: 'Selected service category was not found.' });
+      }
+      validCatId = cat._id;
+    }
+
+    const attCheck = await resolveOwnedAttachments(attachmentIds, req.auth.id);
+    if (attCheck.errorStatus) {
+      return res.status(attCheck.errorStatus).json({ message: attCheck.errorMessage });
+    }
+    const validAttachments = attCheck.attachmentIds;
+
     const mechanic = await Mechanic.findOne({
       _id: mechanicId,
       status: 'Allowed',
@@ -349,10 +430,6 @@ async function createDirectRequest(req, res) {
     }
 
     const parsedCoords = parseCoordinates(coordinates);
-    const validCatId = categoryId && mongoose.Types.ObjectId.isValid(categoryId) ? categoryId : null;
-    const validAttachments = Array.isArray(attachmentIds)
-      ? attachmentIds.filter((id) => mongoose.Types.ObjectId.isValid(id))
-      : [];
 
     const request = await Request.create({
       requestType: 'direct',
@@ -369,6 +446,13 @@ async function createDirectRequest(req, res) {
       coordinates: parsedCoords,
       status: 'Pending'
     });
+
+    if (validAttachments.length > 0) {
+      await Attachment.updateMany(
+        { _id: { $in: validAttachments } },
+        { $set: { requestId: request._id } }
+      );
+    }
 
     realtime.emitToMechanic(mechanic._id, 'direct:new', {
       requestId: String(request._id),
@@ -485,10 +569,12 @@ async function cancelRequest(req, res) {
     }
 
     if (updated.requestType === 'broadcast') {
-      realtime.emitToAllMechanics('broadcast:removed', {
-        requestId: String(updated._id),
-        reason: 'cancelled'
-      });
+      if (Array.isArray(updated.targetMechanicIds) && updated.targetMechanicIds.length > 0) {
+        realtime.emitToMechanics(updated.targetMechanicIds, 'broadcast:removed', {
+          requestId: String(updated._id),
+          reason: 'cancelled'
+        });
+      }
     } else if (updated.mechanicId) {
       realtime.emitToMechanic(updated.mechanicId, 'request:updated', {
         requestId: String(updated._id),

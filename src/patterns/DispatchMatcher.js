@@ -44,12 +44,9 @@ function locationsOverlap(locA, locB) {
 }
 
 function finalizeMatches(scored) {
-  let matched = scored.filter((item) => item.isNearbyMatch);
-  let scope = 'nearby';
-
+  const matched = scored.filter((item) => item.isNearbyMatch);
   if (matched.length === 0) {
-    matched = scored;
-    scope = 'all_online';
+    return { scope: 'none', matches: [] };
   }
 
   matched.sort((a, b) => {
@@ -62,11 +59,11 @@ function finalizeMatches(scored) {
     return (b.mechanic.averageRating || 0) - (a.mechanic.averageRating || 0);
   });
 
-  return { scope, matches: matched };
+  return { scope: 'nearby', matches: matched };
 }
 
 /**
- * Behavioral/Structural Pattern (Strategy & Delegation): Matching strategy interface.
+ * Behavioral Pattern (Strategy): Matching strategy interface.
  */
 class IMatchingStrategy {
   // eslint-disable-next-line no-unused-vars
@@ -76,7 +73,8 @@ class IMatchingStrategy {
 }
 
 /**
- * Concrete Strategy ranking mechanics using Haversine GPS distance plus text fallback.
+ * Concrete Strategy ranking mechanics using Haversine GPS distance when both coordinates exist,
+ * or text overlap fallback when GPS coordinates are absent on either side.
  */
 class GeoHaversineStrategy extends IMatchingStrategy {
   match(mechanics, { requestLocation = '', requestCoords = null, radiusKm = 25 } = {}) {
@@ -96,12 +94,14 @@ class GeoHaversineStrategy extends IMatchingStrategy {
       }
       const textMatched = locationsOverlap(requestLocation, m.location);
       const withinRadius = distanceKm !== null && distanceKm <= effectiveRadius;
+      const isNearbyMatch =
+        reqHasCoords && mechHasCoords ? withinRadius : textMatched;
       return {
         mechanic: m,
         distanceKm,
         textMatched,
         withinRadius,
-        isNearbyMatch: withinRadius || textMatched
+        isNearbyMatch
       };
     });
 
@@ -151,7 +151,7 @@ class DispatchMatcher {
   }
 
   match(mechanics, requestLocation, requestCoords, radiusKm = 25) {
-    return this.#strategy.match(mechanics, {
+    return this.#strategy.match(Array.isArray(mechanics) ? mechanics : [], {
       requestLocation,
       requestCoords,
       radiusKm

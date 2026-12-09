@@ -7,7 +7,8 @@ const TEST_FILES = [
   'tests/openapi.test.js',
   'tests/security.test.js',
   'tests/sampleDb.test.js',
-  'tests/patterns.test.js'
+  'tests/patterns.test.js',
+  'tests/security_hardening.test.js'
 ];
 
 function isLocalMongoReachable() {

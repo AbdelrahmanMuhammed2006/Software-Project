@@ -5,6 +5,7 @@ import ProtectedPortalGuard from '../components/ProtectedPortalGuard';
 import { StatusBadge, UrgencyBadge, ProgressStepper } from '../components/StatusBadge';
 import PaginationBar from '../components/PaginationBar';
 import ChatModal from '../components/ChatModal';
+import AttachmentModal from '../components/AttachmentModal';
 import PasswordField from '../components/PasswordField';
 import { useRoleSession, createRoleSocket } from '../context/RoleSessionContext';
 
@@ -45,6 +46,7 @@ export default function UserPortalPage() {
   const [payments, setPayments] = useState([]);
   const [receiptPayment, setReceiptPayment] = useState(null);
   const [chatRequest, setChatRequest] = useState(null);
+  const [previewAttachment, setPreviewAttachment] = useState(null);
 
   const [profName, setProfName] = useState('');
   const [profPhone, setProfPhone] = useState('');
@@ -76,7 +78,7 @@ export default function UserPortalPage() {
 
   const loadMechanics = useCallback(
     async (page = 1) => {
-      const params = new URLSearchParams({ page: String(page), limit: '6', sort: mechSort });
+      const params = new URLSearchParams({ page: String(page), limit: '6', sortBy: mechSort });
       if (mechSearch.trim()) params.set('search', mechSearch.trim());
       if (mechCatFilter) params.set('categoryId', mechCatFilter);
       if (userCoords) {
@@ -665,9 +667,13 @@ export default function UserPortalPage() {
                                   <div className="fw-semibold">{r.issueDescription}</div>
                                   <div className="small text-muted">{r.location}</div>
                                   {r.attachments && r.attachments.length > 0 && (
-                                    <a href={r.attachments[0].url} target="_blank" rel="noreferrer" className="small">
+                                    <button
+                                      type="button"
+                                      className="btn btn-link btn-sm p-0 text-start"
+                                      onClick={() => setPreviewAttachment(r.attachments[0])}
+                                    >
                                       View photo
-                                    </a>
+                                    </button>
                                   )}
                                 </td>
                                 <td>
@@ -1173,6 +1179,14 @@ export default function UserPortalPage() {
               token={session.token}
               apiCall={apiCall}
               onClose={() => setChatRequest(null)}
+            />
+          )}
+
+          {previewAttachment && (
+            <AttachmentModal
+              attachment={previewAttachment}
+              token={session.token}
+              onClose={() => setPreviewAttachment(null)}
             />
           )}
         </ProtectedPortalGuard>

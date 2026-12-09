@@ -1,6 +1,6 @@
 const express = require('express');
 const ServiceCategory = require('../models/ServiceCategory');
-const { requireUserOrMechanic } = require('../middleware/auth');
+const { requireUserOrMechanic, requireAnyRole } = require('../middleware/auth');
 const { uploadMiddleware } = require('../middleware/upload');
 const chatPaymentController = require('../controllers/chatPaymentController');
 
@@ -29,6 +29,12 @@ router.post(
   requireUserOrMechanic,
   uploadMiddleware.single('file'),
   chatPaymentController.uploadAttachment
+);
+
+router.get(
+  '/attachments/:id/file',
+  requireAnyRole,
+  chatPaymentController.getAttachmentFile
 );
 
 module.exports = router;

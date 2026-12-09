@@ -29,6 +29,10 @@ function parsePagination(query, defaultLimit = 10, maxLimit = 50) {
   return { page, limit, skip };
 }
 
+function escapeRegex(value) {
+  return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function generateOtp() {
   return String(crypto.randomInt(100000, 1000000));
 }
@@ -182,6 +186,7 @@ module.exports = {
   isValidPhone,
   parseCoordinates,
   parsePagination,
+  escapeRegex,
   handleOtpRequest,
   handleOtpReset,
   updateAccountPassword,

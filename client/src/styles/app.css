@@ -208,4 +208,27 @@ textarea:focus-visible {
   .stat-card {
     padding: 14px;
   }
+  .hero-banner {
+    padding: 28px 14px;
+    border-radius: 14px;
+  }
+  .hero-banner .display-5 {
+    font-size: 1.65rem;
+  }
+  .input-group > .btn {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    font-size: 0.85rem;
+  }
+  .chat-dialog {
+    max-width: calc(100vw - 24px);
+  }
+  .navbar-brand {
+    font-size: 1rem;
+  }
+}
+
+html,
+body {
+  overflow-x: hidden;
 }

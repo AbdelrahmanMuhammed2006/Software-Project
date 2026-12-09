@@ -13,7 +13,6 @@ const {
   apiLimiter
 } = require('./src/middleware/security');
 const { notFoundHandler, globalErrorHandler } = require('./src/middleware/errorHandler');
-const { uploadDir } = require('./src/middleware/upload');
 const realtime = require('./src/services/realtime');
 const jobQueue = require('./src/services/jobQueue');
 const userRoutes = require('./src/routes/userRoutes');
@@ -40,7 +39,7 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(sanitizeInput);
 
-app.use('/uploads', express.static(uploadDir));
+// Private diagnostic attachments in uploads/ are served exclusively via authorized /api/v1/attachments/:id/file
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir));
 }
@@ -92,7 +91,7 @@ app.use(globalErrorHandler);
 async function startServer(port = PORT) {
   await connectDB();
   const httpServer = http.createServer(app);
-  realtime.initSocketServer(httpServer, true);
+  realtime.initSocketServer(httpServer);
   if (process.env.NODE_ENV !== 'test') {
     jobQueue.startWorker(60000);
   }

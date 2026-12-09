@@ -1,3 +1,5 @@
+const crypto = require('crypto');
+const fs = require('fs');
 const mongoose = require('mongoose');
 const Request = require('../models/Request');
 const Message = require('../models/Message');
@@ -7,6 +9,11 @@ const User = require('../models/User');
 const Mechanic = require('../models/Mechanic');
 const realtime = require('../services/realtime');
 const { parsePagination } = require('../services/helpers');
+const {
+  safeUnlink,
+  resolveSafeUploadPath,
+  validateImageMagicBytes
+} = require('../middleware/upload');
 
 async function verifyRequestParticipant(requestId, auth) {
   if (!mongoose.Types.ObjectId.isValid(requestId)) {
@@ -54,6 +61,9 @@ async function sendMessage(req, res) {
     if (check.errorStatus) {
       return res.status(check.errorStatus).json({ message: check.errorMessage });
     }
+    if (['Cancelled', 'Declined'].includes(check.request.status)) {
+      return res.status(400).json({ message: 'Cannot send messages on a closed or cancelled request.' });
+    }
     const { body } = req.body;
     if (!body || !String(body).trim()) {
       return res.status(400).json({ message: 'Message text is required.' });
@@ -99,24 +109,59 @@ async function sendMessage(req, res) {
 }
 
 async function uploadAttachment(req, res) {
+  const uploadedDiskPath = req.file ? req.file.path : null;
   try {
     if (!req.file) {
       return res.status(400).json({ message: 'Image file is required.' });
     }
-    const requestId =
-      req.body && req.body.requestId && mongoose.Types.ObjectId.isValid(req.body.requestId)
-        ? req.body.requestId
-        : null;
+    if (!validateImageMagicBytes(uploadedDiskPath, req.file.mimetype)) {
+      safeUnlink(uploadedDiskPath);
+      return res.status(400).json({ message: 'Uploaded file content does not match a valid image format.' });
+    }
 
+    const rawRequestId = req.body && req.body.requestId !== undefined ? String(req.body.requestId).trim() : '';
+    let requestId = null;
+
+    if (rawRequestId) {
+      if (!mongoose.Types.ObjectId.isValid(rawRequestId)) {
+        safeUnlink(uploadedDiskPath);
+        return res.status(400).json({ message: 'Invalid request ID.' });
+      }
+      const existingReq = await Request.findById(rawRequestId).select('userId mechanicId status').lean();
+      if (!existingReq) {
+        safeUnlink(uploadedDiskPath);
+        return res.status(404).json({ message: 'Target request not found.' });
+      }
+      if (['Cancelled', 'Declined'].includes(existingReq.status)) {
+        safeUnlink(uploadedDiskPath);
+        return res.status(400).json({ message: 'Cannot attach files to a closed or cancelled request.' });
+      }
+      const isOwner = req.auth.role === 'user' && String(existingReq.userId) === String(req.auth.id);
+      const isAssignedMechanic =
+        req.auth.role === 'mechanic' &&
+        existingReq.mechanicId &&
+        String(existingReq.mechanicId) === String(req.auth.id);
+      if (!isOwner && !isAssignedMechanic) {
+        safeUnlink(uploadedDiskPath);
+        return res.status(403).json({ message: 'You are not authorized to attach files to this request.' });
+      }
+      requestId = existingReq._id;
+    } else if (req.auth.role !== 'user') {
+      safeUnlink(uploadedDiskPath);
+      return res.status(403).json({ message: 'Only vehicle owners may stage pre-request diagnostic photos.' });
+    }
+
+    const attachmentId = new mongoose.Types.ObjectId();
     const attachment = await Attachment.create({
+      _id: attachmentId,
       requestId,
       uploadedById: req.auth.id,
       uploadedByRole: req.auth.role,
-      originalName: req.file.originalname,
+      originalName: String(req.file.originalname || 'image').slice(0, 200),
       filename: req.file.filename,
       mimeType: req.file.mimetype,
       sizeBytes: req.file.size,
-      url: `/uploads/${req.file.filename}`
+      url: `/api/v1/attachments/${attachmentId}/file`
     });
 
     if (requestId) {
@@ -126,6 +171,7 @@ async function uploadAttachment(req, res) {
     return res.status(201).json({
       attachment: {
         id: String(attachment._id),
+        requestId: requestId ? String(requestId) : null,
         originalName: attachment.originalName,
         mimeType: attachment.mimeType,
         sizeBytes: attachment.sizeBytes,
@@ -134,7 +180,64 @@ async function uploadAttachment(req, res) {
       }
     });
   } catch (err) {
+    safeUnlink(uploadedDiskPath);
     return res.status(500).json({ message: 'Failed to upload file.' });
+  }
+}
+
+async function getAttachmentFile(req, res) {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: 'Invalid attachment ID.' });
+    }
+    const attachment = await Attachment.findById(id).lean();
+    if (!attachment) {
+      return res.status(404).json({ message: 'Attachment not found.' });
+    }
+
+    let authorized = req.auth.role === 'admin';
+    if (!authorized && attachment.requestId) {
+      const request = await Request.findById(attachment.requestId)
+        .select('userId mechanicId requestType status targetMechanicIds')
+        .lean();
+      if (!request) {
+        return res.status(404).json({ message: 'Associated request not found.' });
+      }
+      const isOwner = req.auth.role === 'user' && String(request.userId) === String(req.auth.id);
+      const isAssignedMech =
+        req.auth.role === 'mechanic' &&
+        request.mechanicId &&
+        String(request.mechanicId) === String(req.auth.id);
+      const isTargetedBroadcastMech =
+        req.auth.role === 'mechanic' &&
+        request.requestType === 'broadcast' &&
+        request.status === 'Pending' &&
+        !request.mechanicId &&
+        Array.isArray(request.targetMechanicIds) &&
+        request.targetMechanicIds.some((tid) => String(tid) === String(req.auth.id));
+      authorized = Boolean(isOwner || isAssignedMech || isTargetedBroadcastMech);
+    } else if (!authorized) {
+      authorized =
+        String(attachment.uploadedById) === String(req.auth.id) &&
+        attachment.uploadedByRole === req.auth.role;
+    }
+
+    if (!authorized) {
+      return res.status(403).json({ message: 'You are not authorized to view this attachment.' });
+    }
+
+    const safePath = resolveSafeUploadPath(attachment.filename);
+    if (!safePath || !fs.existsSync(safePath)) {
+      return res.status(404).json({ message: 'Attachment file is missing from storage.' });
+    }
+
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.type(attachment.mimeType || 'application/octet-stream');
+    return res.sendFile(safePath);
+  } catch (err) {
+    return res.status(500).json({ message: 'Failed to retrieve attachment.' });
   }
 }
 
@@ -251,7 +354,7 @@ async function payInvoice(req, res) {
       return res.status(400).json({ message: 'Invalid payment ID.' });
     }
 
-    const txnRef = `TXN-${Date.now().toString(36).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const txnRef = `TXN-${Date.now().toString(36).toUpperCase()}-${crypto.randomInt(1000, 10000)}`;
     const updated = await Payment.findOneAndUpdate(
       { _id: id, userId: req.auth.id, status: 'Pending' },
       { $set: { status: 'Paid', method, transactionRef: txnRef, paidAt: new Date() } },
@@ -283,6 +386,7 @@ module.exports = {
   getMessages,
   sendMessage,
   uploadAttachment,
+  getAttachmentFile,
   createOrUpdateInvoice,
   getUserPayments,
   payInvoice

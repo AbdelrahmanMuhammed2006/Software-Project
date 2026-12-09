@@ -21,10 +21,12 @@ async function expireStaleBroadcasts() {
       { $set: { status: 'Cancelled' } }
     );
     for (const r of stale) {
-      realtime.emitToAllMechanics('broadcast:removed', {
-        requestId: String(r._id),
-        reason: 'expired'
-      });
+      if (Array.isArray(r.targetMechanicIds) && r.targetMechanicIds.length > 0) {
+        realtime.emitToMechanics(r.targetMechanicIds, 'broadcast:removed', {
+          requestId: String(r._id),
+          reason: 'expired'
+        });
+      }
       realtime.emitToUser(r.userId, 'request:updated', {
         requestId: String(r._id),
         status: 'Cancelled'

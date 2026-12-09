@@ -23,6 +23,11 @@ export default function ChatModal({ request, role, token, apiCall, onClose }) {
         if (msg.requestId === request.id) {
           setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
         }
+      },
+      'request:join_error': (errPayload) => {
+        if (active && errPayload && errPayload.message) {
+          setError(errPayload.message);
+        }
       }
     });
     if (socket) {

@@ -196,7 +196,7 @@
             <mxPoint x="1262" y="745" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="s14" value="2.3: emitToAllMechanics(&amp;#x27;broadcast:removed&amp;#x27;)" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;">
+        <mxCell id="s14" value="2.3: emitToMechanics(targetIds, &amp;#x27;broadcast:removed&amp;#x27;)" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#047857;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;endSize=8;startArrow=none;">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1262" y="875" as="sourcePoint" />
             <mxPoint x="1027" y="875" as="targetPoint" />
