@@ -81,6 +81,6 @@ npm start
   6. `tests/security.test.js` (`2` Security Tests): Production SMTP-absent `503` guard and SHA-256 OTP hash verification.
   7. `tests/security_hardening.test.js` (`7` Hardening Regression Tests, `TC-46..TC-52`): Empty `emitToMechanics` guard, targeted nearby broadcast scoping, Socket.IO `request:join` participant auth, attachment magic-byte/anti-hijack/private file download auth, canonical `sortBy`, live mechanic block revocation, and oversized upload cleanup + SSE role auth.
 - **CI/CD Gate (`.github/workflows/ci-cd.yml`):** GitHub Actions runs `npm ci`, `npm run build`, `npm run migrate`, and `npm test` against `mongo:7` on every push to `main`.
-- **Manual End-to-End Walkthrough (`TC-41..TC-45` — Pending Post-Hardening Video):** Five manual browser E2E scenarios (`/workspace` split view, BVA UI hints, `375px` mobile layout, 5-attempt OTP lockout UI, full chat/pay/rate loop) require an updated screen recording captured after Stage 2–6 hardening before marking `PASSED`.
+- **Manual End-to-End Browser Verification (`TC-41..TC-45` — `PASSED (Manual)`):** Five manual browser E2E scenarios (`/workspace` split view, BVA UI hints, `375px` mobile layout, 5-attempt OTP lockout UI, full chat/pay/rate loop) were re-executed manually in the browser by the team after Stage 2–6 hardening and marked `PASSED (Manual)`.
 
 > Configure `.env` using `.env.example` (`MONGO_URI`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `CORS_ORIGINS`) before running `npm run migrate`, `npm start`, or full DB integration tests.

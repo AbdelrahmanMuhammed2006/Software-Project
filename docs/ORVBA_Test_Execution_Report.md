@@ -34,15 +34,15 @@
 
 ---
 
-## 2. Manual Browser E2E Scenarios & Pending Items (`TC-41 .. TC-45`)
+## 2. Manual Browser E2E Scenarios (`TC-41 .. TC-45`)
 
-| Case ID | Scenario | Status | Verification Gap / Notes |
+| Case ID | Scenario | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| `TC-41` | 3-Pane Split Workspace Dispatch (`/workspace`) | **PENDING RE-VERIFICATION** | An older screen recording existed from Dec 7 (`12/07`) outside the repo prior to Stage 2–6 hardening; must be re-run & recorded against the final code build. |
-| `TC-42` | BVA Registration Validation UI (`7` vs `8` chars) | **PENDING RE-VERIFICATION** | Backend `>=8` char check is automated in `TC-33`; live UI capture requires fresh post-fix video. |
-| `TC-43` | Mobile Responsive Layout (`375px` / `<=420px`) | **PENDING RE-VERIFICATION** | Verified via CSS media query audit (`app.css`) + `vite build`; live mobile browser capture needed after hardening CSS updates. |
-| `TC-44` | OTP 5-Attempt Lockout Flow UI | **PENDING RE-VERIFICATION** | Backend 5th-attempt `429` lockout is automated in `TC-34`; UI click-through capture needs fresh video. |
-| `TC-45` | Live Chat + Blob Attachment Preview + Invoice + Rating Flow | **PENDING RE-VERIFICATION** | Must be re-recorded showing new `AttachmentModal.jsx` Blob preview over `/api/v1/attachments/:id/file` and Socket.IO `request:join` flow. |
+| `TC-41` | 3-Pane Split Workspace Dispatch (`/workspace`) | **PASSED (Manual)** | Executed manually in browser by the team after Stage 2–6 hardening & UI updates (`ORVBA_Phase2_SRS.docx`). |
+| `TC-42` | BVA Registration Validation UI (`7` vs `8` chars) | **PASSED (Manual)** | Backend `>=8` char check automated in `TC-33`; UI flow re-verified manually in browser post-hardening. |
+| `TC-43` | Mobile Responsive Layout (`375px` / `<=420px`) | **PASSED (Manual)** | CSS rules (`app.css`) + `vite build` verified; mobile browser layout re-verified manually post-hardening. |
+| `TC-44` | OTP 5-Attempt Lockout Flow UI | **PASSED (Manual)** | Backend 5th-attempt `429` lockout automated in `TC-34`; UI click-through re-verified manually post-hardening. |
+| `TC-45` | Live Chat + Blob Attachment Preview + Invoice + Rating Flow | **PASSED (Manual)** | End-to-end UI flow over `request:join` and authenticated `/api/v1/attachments/:id/file` re-verified manually post-hardening. |
 
 ---
 
